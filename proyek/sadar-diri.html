@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADAR DIRI · Jurnal dan portofolio siswa dengan batas privasi · Rada Labs</title>
+<meta name="description" content="Studi kasus SADAR DIRI: sistem jurnal, refleksi, dan portofolio prestasi siswa untuk Guru BK. Tiga peran dengan batas akses tegas, alert risiko otomatis, dan audit log setiap pembukaan data pribadi.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/sadar-diri.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SADAR DIRI · Jurnal siswa, privasi yang dijaga">
+<meta property="og:description" content="Guru BK dapat peringatan dini tanpa membaca isi jurnal siswa. Tiga peran, satu batas akses yang tegas.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/sadar-diri/01-masuk.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SADAR DIRI",
+  "description": "Sistem informasi dan portofolio diri siswa dengan jurnal emosi, refleksi, dan pemantauan Guru BK.",
+  "author": {"@type": "Person", "name": "Rahmat Dani S."},
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">SADAR DIRI</span>
+      </nav>
+      <h1 class="pd-title">SADAR DIRI</h1>
+      <p class="lead">Jurnal emosi, refleksi, dan portofolio prestasi siswa. Guru BK memantau kelas binaan lewat sinyal risiko, tanpa harus membaca tulisan pribadi siswa.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Platform</span>
+        <span><b>3 peran</b> Siswa · Guru BK · Admin</span>
+        <span><b>Status</b> Studi Kasus</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 10 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Sekolah punya Guru BK, tapi datanya hampir selalu terlambat. Catatan konseling ada di buku, jurnal siswa tidak ada yang membaca rutin, dan guru baru tahu seorang siswa sedang jatuh setelah nilainya turun atau setelah ada kejadian. Pemantauan harian untuk ratusan siswa tidak mungkin dilakukan manual.</p>
+        <p>Di sisi lain, memaksa siswa menulis jurnal di tempat yang bisa dibaca siapa saja membuat tulisan itu berhenti jujur. Jurnal yang ditulis untuk dinilai bukan lagi jurnal.</p>
+        <p>SADAR DIRI memisahkan dua hal yang sering dicampur: <strong>sinyal</strong> dan <strong>isi</strong>. Guru BK menerima peringatan saat pola berubah, tapi isi jurnal, refleksi, dan catatan konseling hanya terbuka untuk siswa dan Guru BK yang mendampinginya. Admin sekolah mengelola akun dan kelas tanpa bisa membaca apa pun.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Guru BK tidak punya cara memantau kondisi siswa setiap hari, sementara siswa tidak punya ruang menulis yang benar-benar aman. Hasilnya: pendampingan datang terlambat, dan data sensitif siswa berisiko dibaca pihak yang tidak berhak.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Peringatan otomatis muncul saat mood memburuk berulang, siswa tidak aktif, atau refleksi terlambat. Setiap pembukaan data pribadi tercatat di audit log.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sepuluh layar dari aplikasi yang berjalan lokal dengan data demo: 36 siswa, 2 Guru BK, 1 admin sekolah. Klik untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Masuk</h3>
+          <span class="badge">1 layar</span>
+          <p>Satu pintu untuk tiga peran. Bisa memakai email atau NIS/NIP, dan akun baru dipaksa mengganti kata sandi sebelum membuka halaman lain.</p>
+        </div>
+        <div class="shots is-single">
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/01-masuk.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/01-masuk.webp" alt="Halaman masuk SADAR DIRI dengan kolom email atau NIS dan ilustrasi" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Halaman masuk</b>Identitas tunggal untuk siswa, Guru BK, dan admin sekolah.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Siswa</h3>
+          <span class="badge">4 layar</span>
+          <p>Selalu tampil sebagai aplikasi ponsel, termasuk saat dibuka di desktop. Navigasi utama hanya bottom nav, tanpa menu burger.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/02-siswa-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/02-siswa-beranda.webp" alt="Beranda portal siswa: mood hari ini, streak jurnal, dan target aktif" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Beranda</b>Mood 7 hari, streak jurnal, dan target yang sedang berjalan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/03-siswa-jurnal.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/03-siswa-jurnal.webp" alt="Formulir jurnal Curhat ABC dengan tiga kolom kejadian, pikiran, dan akibat" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Jurnal Curhat ABC</b>Memisahkan kejadian, pikiran, dan perasaan. Ada juga jurnal syukur.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/04-siswa-refleksi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/04-siswa-refleksi.webp" alt="Halaman refleksi siswa dengan pertanyaan pemandu" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Ruang refleksi</b>Refleksi mandiri, atau sesi terbimbing yang dibalas Guru BK.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/05-siswa-portofolio.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/05-siswa-portofolio.webp" alt="Halaman portofolio prestasi siswa dengan daftar prestasi dan status verifikasi" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Portofolio prestasi</b>Siswa mengunggah bukti, Guru BK yang memverifikasi.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Guru BK</h3>
+          <span class="badge">3 layar</span>
+          <p>Hanya melihat kelas yang ditugaskan kepadanya. Satu Guru BK boleh memegang banyak kelas, satu kelas boleh punya lebih dari satu Guru BK.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/06-bk-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/06-bk-dashboard.webp" alt="Dashboard Guru BK: kelas binaan, siswa perlu perhatian, dan belum refleksi" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Dashboard</b>Kelas binaan, siswa yang perlu perhatian, dan yang belum refleksi pekan ini.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/07-bk-alert.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/07-bk-alert.webp" alt="Kotak masuk peringatan risiko berisi siswa dengan tanda urgent dan tinggi" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Peringatan risiko</b>Muncul otomatis dari pola mood, kata kunci, dan ketidakaktifan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/08-bk-verifikasi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/08-bk-verifikasi.webp" alt="Halaman verifikasi prestasi dengan tombol setujui dan tolak" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Verifikasi prestasi</b>Bukti dari siswa disetujui atau ditolak dengan catatan.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Admin sekolah</h3>
+          <span class="badge">2 layar</span>
+          <p>Mengelola pengguna, kelas, dan tahun ajaran. Tidak punya satu pun rute untuk membaca jurnal, refleksi, atau catatan konseling siswa.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/09-admin-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/09-admin-dashboard.webp" alt="Dashboard admin sekolah dengan statistik pengguna dan aktivitas" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard admin</b>Kesehatan data dan pemakaian aplikasi, bukan isi tulisan siswa.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/sadar-diri/10-admin-audit.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/sadar-diri/10-admin-audit.webp" alt="Audit log berisi catatan login, verifikasi, dan pembukaan data pribadi" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Audit log</b>Setiap pembukaan data pribadi tercatat, termasuk oleh Guru BK.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Bagaimana batas aksesnya dijaga</h2>
+      <p class="sub">Bukan sekadar menyembunyikan tombol di antarmuka. Batasnya ditegakkan di server, dan setiap pelanggaran tercatat.</p>
+      <table class="spec-table">
+        <caption>Tiga lapis pemisahan data</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Cakupan query</th>
+            <td>Guru BK hanya menerima data siswa dari kelas yang ditugaskan. Cakupan ini dipusatkan di satu service, jadi tidak ada controller yang lupa memfilternya.</td>
+          </tr>
+          <tr>
+            <th scope="row">Admin tanpa akses isi</th>
+            <td>Peran admin tidak memiliki rute untuk jurnal, refleksi, maupun catatan konseling. Yang tersedia hanya statistik agregat dan pengelolaan akun.</td>
+          </tr>
+          <tr>
+            <th scope="row">Audit log</th>
+            <td>Login, verifikasi prestasi, pembukaan data pribadi, dan perubahan profil oleh Guru BK dicatat lengkap dengan pelaku dan alasannya.</td>
+          </tr>
+          <tr>
+            <th scope="row">Retensi data</th>
+            <td>Setelah siswa menjadi alumni dan melewati batas simpan (default 3 tahun), akun dianonimkan dan isi jurnal serta refleksi dihapus permanen. Admin melihat pratinjau jumlah data yang akan terdampak sebelum menjalankan.</td>
+          </tr>
+          <tr>
+            <th scope="row">Persetujuan siswa</th>
+            <td>Ada layar persetujuan sebelum data dipakai, versi persetujuan disimpan, dan siswa bisa mencabutnya. Pencabutan ikut tercatat di audit.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Peringatan risiko</h2>
+      <p class="sub">Empat pemicu, semuanya dihitung ulang dari data yang sudah ada. Tidak ada model machine learning, karena datanya terlalu sedikit untuk itu dan salah menandai siswa punya biaya sosial yang besar.</p>
+      <table class="spec-table">
+        <caption>Aturan yang berjalan di latar belakang</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Pola mood</th>
+            <td>Mood negatif berulang dalam sepuluh hari terakhir, dengan jumlah entri minimum supaya satu hari buruk tidak langsung memicu peringatan.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kata kunci berisiko</th>
+            <td>Frasa yang mengarah ke menyakiti diri ditandai paling tinggi. Ini bukan penilaian otomatis, hanya penanda agar Guru BK membaca lebih dulu.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ketidakaktifan</th>
+            <td>Siswa yang lama tidak membuka aplikasi atau tidak mengisi jurnal sama sekali.</td>
+          </tr>
+          <tr>
+            <th scope="row">Refleksi terlambat</th>
+            <td>Sesi refleksi terbimbing yang belum diisi melewati tenggat yang ditetapkan Guru BK.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Kondisi kode saat halaman ini ditulis</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 13, Inertia, React 19, Vite 8, Tailwind v4, MySQL/MariaDB, DomPDF untuk ekspor laporan.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ukuran</th>
+            <td>45 tabel, 173 rute, 36 model, 14 berkas migrasi.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pengujian</th>
+            <td>90 tes otomatis lulus, 360 asersi. Mencakup kontrol akses antar peran, alur privasi, penugasan kelas, dan manajemen pengguna.</td>
+          </tr>
+          <tr>
+            <th scope="row">Login admin</th>
+            <td>Kata sandi dilanjutkan kode OTP 6 digit lewat email, berlaku 10 menit, sekali pakai, kirim ulang dibatasi 60 detik.</td>
+          </tr>
+          <tr>
+            <th scope="row">Impor massal</th>
+            <td>Pengguna bisa dibuat satu per satu atau lewat CSV, dengan pratinjau baris yang gagal sebelum data disimpan.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kenaikan kelas</th>
+            <td>Tahun ajaran baru menyalin siswa ke kelas tujuan, dengan pratinjau dan penanganan siswa yang tidak naik.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Bagian tersulit bukan fiturnya, tapi menentukan siapa boleh melihat apa. Membuat jurnal dan grafik mood itu pekerjaan sehari. Memastikan admin sekolah tidak bisa membacanya meski punya akses server, dan memastikan Guru BK hanya melihat kelasnya sendiri, itu yang menghabiskan waktu paling banyak.</p>
+          <p>Keputusan yang saya ambil: batas akses ditegakkan di satu tempat, bukan diulang di tiap controller. Kalau aturannya tersebar, cepat atau lambat ada satu halaman yang lupa.</p>
+        </div>
+        <div>
+          <p>Untuk peringatan risiko saya sengaja tidak memakai model prediksi. Dengan 36 siswa, model apa pun akan menebak. Aturan sederhana yang bisa dijelaskan ke Guru BK lebih berguna daripada skor yang tidak bisa dipertanggungjawabkan saat salah.</p>
+          <p>Yang belum ada: notifikasi push ke ponsel, integrasi langsung ke sistem akademik sekolah, dan aplikasi native. Ketiganya masuk daftar berikutnya, bukan bagian dari versi ini.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="simpobe.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">SIMPOBE</span>
+    </a>
+    <a class="to-right" href="risalah-dprd.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">RisalahSync DPRD Sulsel</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

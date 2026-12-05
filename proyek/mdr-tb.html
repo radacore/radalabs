@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRI-Predict MDR-TB · Klasifikasi keberhasilan pengobatan tuberkulosis resisten obat · Rada Labs</title>
+<meta name="description" content="Studi kasus SRI-Predict / Sistem Klasifikasi MDR-TB: aplikasi prediksi keberhasilan pengobatan TB resisten obat menggunakan Random Forest + SMOTE dengan Laravel 12, React, dan layanan ML Flask terpisah.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/mdr-tb.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SRI-Predict MDR-TB · Klasifikasi keberhasilan pengobatan tuberkulosis resisten obat">
+<meta property="og:description" content="17 variabel klinis, 175 rekam medis, penanganan kelas tidak seimbang dengan SMOTE, perbandingan skenario uji, dan layanan ML Flask terpisah.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/mdr-tb/02-dashboard.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SRI-Predict MDR-TB",
+  "description": "Studi kasus SRI-Predict / Sistem Klasifikasi MDR-TB: aplikasi prediksi keberhasilan pengobatan TB resisten obat menggunakan Random Forest + SMOTE dengan Laravel 12, React, dan layanan ML Flask terpisah.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">SRI-Predict MDR-TB</span>
+      </nav>
+      <h1 class="pd-title">SRI-Predict MDR-TB</h1>
+      <p class="lead">Sistem klasifikasi keberhasilan pengobatan Tuberkulosis Resisten Obat (MDR-TB) menggunakan Random Forest dan SMOTE. Memisahkan aplikasi web klinis (Laravel + React) dari layanan machine learning (Flask + scikit-learn) agar model dapat dievaluasi dan dilatih ulang tanpa deploy ulang web.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web · ML</b> Platform</span>
+        <span><b>175 rekam medis</b> 17 variabel klinis · 5-fold CV</span>
+        <span><b>Laravel 12</b> React · Flask · scikit-learn</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 10 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Pengobatan MDR-TB berlangsung panjang dan memiliki tingkat ketidakberhasilan yang tinggi jika faktor risiko pasien terlambat dikenali. Pada data rekam medis nyata, jumlah pasien yang berhasil dan tidak berhasil sering tidak seimbang sehingga model klasifikasi mentah cenderung bias ke kelas mayoritas.</p>
+        <p>Sistem ini dibangun sebagai alat bantu tenaga medis dan bahan riset evaluasi model. Tenaga medis memasukkan data pasien dan tanggal awal pengobatan; sistem menghitung variabel turunan (IMT, kategori usia, durasi, status pengobatan) secara konsisten lalu mengirim 17 variabel klinis ke layanan Flask.</p>
+        <p>Selain menampilkan label <em>Berhasil</em> atau <em>Tidak Berhasil</em> beserta probabilitasnya, sistem menyusun rekomendasi tindakan berprioritas berdasarkan faktor risiko pasien serta menyediakan modul khusus admin untuk membandingkan performa sebelum vs sesudah SMOTE dan menguji variasi rasio split maupun jumlah pohon (<code>n_estimators</code>).</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Tenaga medis membutuhkan alat bantu untuk memetakan risiko kegagalan pengobatan MDR-TB secara konsisten dari 17 variabel klinis, sekaligus alat uji transparan untuk mengevaluasi dampak SMOTE dan parameter Random Forest.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Aplikasi web dengan kontrol akses ketat (Admin &amp; Tenaga Medis sesuai UU PDP No. 27/2022), layanan prediksi Flask terpisah, perbandingan SMOTE otomatis, skenario uji hyperparameter, serta riwayat klasifikasi teraudit.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sepuluh layar lengkap dari aplikasi MDR-TB: autentikasi, dashboard, klasifikasi pasien, hasil beserta rekomendasi klinis, riwayat, evaluasi model, perbandingan SMOTE, skenario pengujian, data rekam medis, dan pembersihan data.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Akses &amp; alur klasifikasi pasien</h3>
+          <span class="badge">5 layar</span>
+          <p>Seluruh fitur berada di balik autentikasi tanpa pendaftaran mandiri. Variabel turunan dihitung sistem agar selalu konsisten dengan aturan data latih.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/01-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/01-login.webp" alt="Halaman login Sistem Klasifikasi MDR-TB" width="1024" height="576" loading="lazy"></a>
+            <figcaption><b>Halaman masuk</b>Tanpa pendaftaran mandiri; seluruh akses rekam medis dikunci berdasarkan peran Admin atau Tenaga Medis.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/02-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/02-dashboard.webp" alt="Dashboard Sistem Klasifikasi MDR-TB dengan 7 kartu menu" width="1024" height="768" loading="lazy"></a>
+            <figcaption><b>Dashboard peran</b>Tenaga medis melihat 4 menu klinis; admin melihat 7 menu termasuk evaluasi model dan data latih.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/03-klasifikasi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/03-klasifikasi.webp" alt="Formulir input 17 variabel klinis pasien MDR-TB" width="1024" height="768" loading="lazy"></a>
+            <figcaption><b>Formulir klasifikasi</b>IMT, kategori usia, durasi, dan status pengobatan dihitung otomatis; nama pasien tidak dikirim ke model.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/04-hasil.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/04-hasil.webp" alt="Halaman hasil klasifikasi menampilkan probabilitas kelas, tingkat risiko, dan rekomendasi tindakan" width="1024" height="768" loading="lazy"></a>
+            <figcaption><b>Hasil &amp; rekomendasi</b>Menampilkan label prediksi, probabilitas tiap kelas, faktor risiko, rekomendasi tindakan, dan 10 variabel paling berpengaruh.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/05-riwayat.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/05-riwayat.webp" alt="Tabel riwayat klasifikasi pasien dengan filter hasil" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Riwayat klasifikasi</b>Tenaga medis hanya melihat riwayat buatannya sendiri; nama pasien opsional dan bisa memakai slug internal.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Evaluasi ML, SMOTE &amp; data latih (Admin)</h3>
+          <span class="badge">5 layar</span>
+          <p>Modul eksperimen dan kurasi data khusus admin untuk mengaudit kinerja model Random Forest pada 175 rekam medis.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/06-evaluasi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/06-evaluasi.webp" alt="Halaman statistik evaluasi model Random Forest dan confusion matrix" width="1024" height="768" loading="lazy"></a>
+            <figcaption><b>Evaluasi model</b>Metrik akurasi, presisi, recall, F1-score, dan confusion matrix model aktif.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/07-smote.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/07-smote.webp" alt="Perbandingan metrik model sebelum dan sesudah penerapan SMOTE" width="1024" height="768" loading="lazy"></a>
+            <figcaption><b>Perbandingan SMOTE</b>Membandingkan distribusi kelas dan kinerja model tanpa SMOTE vs dengan oversampling SMOTE.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/08-skenario.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/08-skenario.webp" alt="Skenario pengujian variasi proporsi split data dan jumlah pohon Random Forest" width="1024" height="768" loading="lazy"></a>
+            <figcaption><b>Skenario pengujian</b>Pengujian otomatis variasi rasio latih/uji dan jumlah pohon (n_estimators) untuk memilih konfigurasi terbaik.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/09-data-rekam-medis.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/09-data-rekam-medis.webp" alt="Tabel pengelolaan 175 data latih rekam medis MDR-TB" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Data rekam medis</b>CRUD dataset latih dengan validasi kategorik yang identik dengan formulir klasifikasi.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mdr-tb/10-pembersihan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mdr-tb/10-pembersihan.webp" alt="Halaman pembersihan data latih dari nilai kosong atau anomali" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Pembersihan data</b>Ringkasan kualitas dataset sebelum pelatihan ulang model.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Arsitektur dua layanan &amp; privasi klinis</h2>
+      <p class="sub">Memisahkan web bisnis dari runtime Python membuat eksperimen ML aman dan mudah direproduksi.</p>
+      <table class="spec-table">
+        <caption>Keputusan desain utama pada sistem MDR-TB</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Pemisahan Web &amp; ML</th>
+            <td>Aplikasi Laravel berkomunikasi lewat HTTP ke layanan Flask (<code>ML_SERVICE_URL</code>). Model scikit-learn dapat dilatih ulang atau diubah skenarionya tanpa menyentuh aplikasi web.</td>
+          </tr>
+          <tr>
+            <th scope="row">Privasi rekam medis</th>
+            <td>Mengacu pada UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: tidak ada registrasi publik, nama pasien tidak pernah dikirim ke layanan ML, dan riwayat tenaga medis difilter di level kueri database.</td>
+          </tr>
+          <tr>
+            <th scope="row">Potret waktu pengobatan</th>
+            <td>Tanggal awal pengobatan, durasi, dan status disimpan sebagai <em>snapshot</em> saat klasifikasi dilakukan, sehingga arsip riwayat lama tidak berubah seiring berjalannya hari.</td>
+          </tr>
+          <tr>
+            <th scope="row">Validasi kategorik tunggal</th>
+            <td>Aturan nilai kategorik dipusatkan di <code>TrainingData::aturanKategorik</code> agar masukan formulir selalu selaras dengan encoder model.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Spesifikasi aplikasi dan dataset</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 12, Inertia, React, TypeScript, Tailwind CSS, MySQL (<code>laravel_mdr</code>) + Python Flask, scikit-learn, imbalanced-learn (SMOTE), pandas.</td>
+          </tr>
+          <tr>
+            <th scope="row">Dataset &amp; model</th>
+            <td>175 rekam medis, 17 variabel prediktor, Random Forest Classifier + SMOTE + 5-fold cross-validation.</td>
+          </tr>
+          <tr>
+            <th scope="row">Struktur database</th>
+            <td>12 tabel (termasuk <code>training_data</code>, <code>predictions</code>, <code>hasil_pengujian</code>, <code>users</code>), 8 migrasi, 4 model utama.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Model klasifikasi yang hanya mengeluarkan label 'Berhasil' atau 'Tidak Berhasil' terasa kaku bagi tenaga medis. Menambahkan probabilitas per kelas, faktor risiko yang aktif, dan rekomendasi tindakan terprioritas membuat output jauh lebih berguna secara klinis — sambil tetap menegaskan bahwa keputusan akhir ada pada tenaga medis.</p>
+          <p>Menghitung variabel turunan seperti IMT dan kategori usia di sistem (bukan meminta pengguna memilih manual) menghilangkan sumber kesalahan input yang paling sering terjadi.</p>
+        </div>
+        <div>
+          <p>Membatasi rute skenario pengujian dan perbandingan SMOTE khusus untuk peran admin penting bukan hanya demi keamanan, tapi juga performa, karena setiap skenario melatih ulang model berulang kali di layanan Flask.</p>
+          <p>Memiliki halaman pembersihan data dan dokumentasi presentasi terotomasi mempermudah proses validasi bersama pembimbing dan tenaga medis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="siladesa.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">SILADESA Kampala</span>
+    </a>
+    <a class="to-right" href="mtsn1-makassar.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">e-IPA MTsN 1 Kota Makassar</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

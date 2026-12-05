@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-IPA MTsN 1 Kota Makassar · Laboratorium digital IPA dengan tiga layanan terpisah · Rada Labs</title>
+<meta name="description" content="Studi kasus e-IPA MTsN 1 Kota Makassar: sistem laboratorium digital berbasis 3 layanan terpisah (API Laravel, dashboard admin/laboran Vue Quasar, dan portal siswa) untuk inventaris, peminjaman, modul LKPD, tugas, dan absensi.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/mtsn1-makassar.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="e-IPA MTsN 1 Kota Makassar · Laboratorium digital IPA dengan tiga layanan terpisah">
+<meta property="og:description" content="Tiga layanan terpisah (API Laravel Passport, panel admin/laboran, dan portal siswa Vue 3 Quasar) dengan 38 tabel dan 156 endpoint API.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/mts/00-landing.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "e-IPA MTsN 1 Kota Makassar",
+  "description": "Studi kasus e-IPA MTsN 1 Kota Makassar: sistem laboratorium digital berbasis 3 layanan terpisah (API Laravel, dashboard admin/laboran Vue Quasar, dan portal siswa) untuk inventaris, peminjaman, modul LKPD, tugas, dan absensi.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">e-IPA MTsN 1 Kota Makassar</span>
+      </nav>
+      <h1 class="pd-title">e-IPA MTsN 1 Kota Makassar</h1>
+      <p class="lead">Laboratorium digital IPA untuk MTsN 1 Kota Makassar yang berjalan di produksi. Dibangun dengan tiga layanan terpisah — REST API Laravel, panel admin/laboran, dan portal siswa — untuk mengelola inventaris alat, peminjaman lab, katalog bahan, modul LKPD, kelas digital, tugas, serta absensi.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Platform</span>
+        <span><b>38 tabel</b> 27 model · 156 rute API</span>
+        <span><b>Laravel 9</b> Passport · Vue 3 · Quasar</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 9 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Laboratorium IPA sekolah menengah punya dua alur kerja yang sama-sama sibuk: urusan logistik laboran (keluar-masuk alat, mutasi inventaris, jadwal pemakaian ruang lab, katalog bahan) dan urusan pembelajaran guru–siswa (kelas praktikum, distribusi modul LKPD, pengumpulan tugas, dan absensi).</p>
+        <p>e-IPA MTsN 1 Kota Makassar memisahkan arsitekturnya menjadi tiga bagian independen: <strong>Backend API</strong> berbasis Laravel dengan autentikasi OAuth2 Laravel Passport, <strong>Dashboard Admin & Laboran</strong> berbasis Vue 3 + Quasar, serta <strong>Portal Siswa</strong> berbasis Vue 3 + Quasar yang dioptimalkan untuk akses belajar harian.</p>
+        <p>Pemisahan ini membuat pembaruan tampilan portal siswa tidak pernah mengganggu operasional laboran maupun kontrak API yang sedang dipakai.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Pencatatan peminjaman alat dan ruang laboratorium masih memakai buku manual sehingga stok bahan cepat tidak sinkron, sementara modul LKPD dan pengumpulan laporan praktikum siswa tercecer di banyak kanal.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Platform laboratorium digital produksi yang menyatukan inventaris alat &amp; mutasi stok, jadwal peminjaman lab, katalog bahan, modul LKPD PDF, kelas, tugas, dan absensi dalam satu API bersama.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sembilan layar dari halaman publik, panel admin/laboran, hingga portal siswa e-IPA MTsN 1 Kota Makassar. Klik untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Beranda &amp; panel admin / laboran</h3>
+          <span class="badge">7 layar</span>
+          <p>Pengelolaan inventaris alat dan mutasinya, peminjaman ruang laboratorium, peminjaman alat, modul LKPD, dan katalog bahan IPA.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/mts/00-landing.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/00-landing.webp" alt="Halaman beranda publik e-IPA MTsN 1 Kota Makassar" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Halaman beranda</b>Portal depan laboratorium IPA MTsN 1 Kota Makassar dengan informasi terkini dan navigasi masuk.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/02-admin-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/02-admin-dashboard.webp" alt="Dashboard admin dan laboran e-IPA" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard admin &amp; laboran</b>Ringkasan statistik inventaris, jadwal pemakaian lab, dan aktivitas peminjaman.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/03-inventaris.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/03-inventaris.webp" alt="Halaman manajemen inventaris alat dan bahan laboratorium" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Inventaris alat &amp; bahan</b>Pencatatan alat, kondisi, jumlah stok, dan riwayat mutasi inventaris.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/04-peminjaman-lab.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/04-peminjaman-lab.webp" alt="Halaman penjadwalan dan persetujuan peminjaman ruang laboratorium" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Peminjaman ruang lab</b>Pengelolaan jadwal pemakaian ruang laboratorium untuk mencegah bentrok antar kelas.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/05-pinjam-alat.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/05-pinjam-alat.webp" alt="Halaman pencatatan peminjaman dan pengembalian alat praktikum" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Peminjaman alat</b>Pelacakan alat yang dipinjam guru/siswa beserta jumlah dan status pengembalian.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/06-modul-lkpd.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/06-modul-lkpd.webp" alt="Halaman manajemen modul dan LKPD praktikum IPA" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Modul &amp; LKPD</b>Unggah dan distribusi Lembar Kerja Peserta Didik (LKPD) serta materi ajar PDF.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/07-katalog.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/07-katalog.webp" alt="Katalog alat dan bahan laboratorium IPA" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Katalog laboratorium</b>Referensi visual alat dan bahan praktikum bagi guru dan siswa.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Portal siswa</h3>
+          <span class="badge">2 layar</span>
+          <p>Aplikasi frontend tersendiri bagi siswa untuk masuk, membuka kelas praktikum, mengunduh LKPD, mengisi absensi, dan mengirim tugas.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/mts/10-siswa-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/10-siswa-login.webp" alt="Halaman login portal siswa e-IPA MTsN 1 Makassar" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Masuk portal siswa</b>Gerbang autentikasi terpisah untuk siswa memakai token Laravel Passport.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/mts/11-siswa-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/mts/11-siswa-dashboard.webp" alt="Dashboard portal siswa menampilkan kelas, materi, tugas, dan absensi" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard siswa</b>Akses cepat kelas IPA, modul LKPD, pengumpulan penugasan, dan rekap absensi.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Arsitektur 3 layanan</h2>
+      <p class="sub">Satu backend REST API melayani dua aplikasi SPA Vue 3 + Quasar yang berbeda peran.</p>
+      <table class="spec-table">
+        <caption>Pembagian layanan pada e-IPA MTsN 1 Makassar</caption>
+        <tbody>
+          <tr>
+            <th scope="row">1. Backend API (Laravel)</th>
+            <td>38 tabel database, 27 model Eloquent, 47 migrasi, 15 controller, dan ~156 endpoint REST API dengan autentikasi OAuth2 <code>Laravel Passport</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Panel Admin &amp; Laboran</th>
+            <td>SPA Vue 3 + Quasar + Vuex + Vue Router dengan pratinjau PDF (<code>pdfvuer</code>), penampil galeri (<code>v-viewer</code>), dan ekspor laporan (<code>vue3-html2pdf</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Portal Siswa</th>
+            <td>SPA Vue 3 + Quasar terpisah untuk pengalaman belajar siswa: daftar kelas, materi ajar, modul LKPD, pengumpulan tugas, notifikasi, dan absensi.</td>
+          </tr>
+          <tr>
+            <th scope="row">Mutasi &amp; logistik</th>
+            <td>Tabel khusus <code>inventaris_mutation</code>, <code>pinjam_lab</code>, <code>pinjam_alat</code>, dan <code>jumlah_pinjam_alat</code> menjaga rekam keluar-masuk peralatan laboratorium.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Ringkasan implementasi produksi</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 9, Laravel Passport 11, Vue 3, Quasar Framework, Vuex, Axios, MySQL (<code>mts_db</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">Modul inti</th>
+            <td>Inventaris, mutasi alat, peminjaman lab/alat/lain, katalog, modul LKPD, kelas, materi ajar, penugasan, absensi, profil guru, dan pengaturan situs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Memisahkan portal admin/laboran dan portal siswa menjadi dua SPA terpisah membuat ukuran bundle siswa lebih ringan dan mencegah komponen administratif ikut dimuat di perangkat siswa.</p>
+          <p>Dengan 156 endpoint API, menjaga konsistensi struktur respons dan pesan error antara backend Laravel dan dua klien Vue menjadi kunci agar revisi lapangan dari pihak sekolah bisa diselesaikan cepat.</p>
+        </div>
+        <div>
+          <p>Mencatat mutasi inventaris pada tabel terpisah (bukan hanya menimpa angka stok akhir) jauh membantu laboran saat melakukan stok opname akhir semester.</p>
+          <p>Menampilkan LKPD langsung di dalam browser memakai PDF viewer mengurangi hambatan siswa yang membuka materi dari perangkat sekolah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="mdr-tb.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">SRI-Predict MDR-TB</span>
+    </a>
+    <a class="to-right" href="pabalu-laptop.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">Pabalu Laptop</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

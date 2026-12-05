@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMPOBE · Sistem informasi manajemen kurikulum berbasis OBE · Rada Labs</title>
+<meta name="description" content="Studi kasus SIMPOBE (OBE FIKOM UNIMERZ): platform pengelolaan kurikulum berbasis Outcome-Based Education dari pemetaan PL, CPL, Bahan Kajian, MK, RPS, penilaian mahasiswa, hingga portofolio perkuliahan.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/simpobe.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SIMPOBE · Sistem informasi manajemen kurikulum berbasis OBE">
+<meta property="og:description" content="Mengintegrasikan pemetaan CPL–MK–CPMK, penyusunan RPS, ekspor Moodle MBZ/DOCX/PDF, dan evaluasi ketercapaian lulusan dalam satu sistem.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/simpobe/04-dashboard.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SIMPOBE",
+  "description": "Studi kasus SIMPOBE (OBE FIKOM UNIMERZ): platform pengelolaan kurikulum berbasis Outcome-Based Education dari pemetaan PL, CPL, Bahan Kajian, MK, RPS, penilaian mahasiswa, hingga portofolio perkuliahan.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">SIMPOBE</span>
+      </nav>
+      <h1 class="pd-title">SIMPOBE</h1>
+      <p class="lead">Sistem Informasi Manajemen Outcome-Based Education untuk FIKOM Universitas Megarezky. Menyambungkan pemetaan Profil Lulusan, CPL, Bahan Kajian, RPS, nilai mahasiswa, sampai portofolio perkuliahan yang diverifikasi Kaprodi dan Dekan.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Platform</span>
+        <span><b>5 peran</b> Admin · Dekan · Kaprodi · Sekprodi · Dosen</span>
+        <span><b>47 tabel</b> 207 rute · 34 model</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 11 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Di banyak program studi, dokumen OBE tersebar di belasan file Excel dan Word yang tidak saling terhubung. Saat akreditasi datang, tim prodi harus menyalin ulang pemetaan CPL ke mata kuliah, mencocokkan CPMK di tiap RPS dosen, lalu menghitung ketercapaian mahasiswa secara manual dari nilai akhir.</p>
+        <p>SIMPOBE menyatukan seluruh siklus OBE dalam satu basis data relasional. Perubahan pada Profil Lulusan (PL), CPL Prodi, atau Bahan Kajian langsung terhubung ke struktur mata kuliah, matriks pemetaan, penyusunan RPS, hingga penghitungan ketercapaian CPMK dan CPL per mahasiswa.</p>
+        <p>Selain antarmuka internal untuk pengelola prodi dan dosen, sistem juga menyediakan halaman kurikulum publik agar mahasiswa maupun asesor akreditasi dapat melihat struktur kurikulum aktif tanpa perlu login.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Pemetaan CPL, penyusunan RPS, impor nilai, dan penyusunan portofolio mata kuliah sering dikerjakan terpisah oleh tiap dosen sehingga sulit diaudit ketercapaiannya saat evaluasi kurikulum atau akreditasi.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Satu alur terhubung dari 5 Profil Lulusan, 13 CPL, 57 mata kuliah, dan 42 CPMK hingga evaluasi nilai 684 komponen penilaian, lengkap dengan ekspor RPS ke PDF, DOCX, Excel nilai panjang, dan paket Moodle (.mbz).
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sebelas layar dari aplikasi yang berjalan lokal dengan data kurikulum Informatika FIKOM UNIMERZ (57 mata kuliah, 13 CPL, 86 mahasiswa). Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Portal publik &amp; autentikasi</h3>
+          <span class="badge">3 layar</span>
+          <p>Informasi kurikulum dan panduan OBE dapat diakses terbuka oleh mahasiswa maupun asesor, sementara pengelolaan data dibatasi lewat autentikasi Jetstream.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/01-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/01-beranda.webp" alt="Halaman beranda Portal OBE Fakultas Ilmu Komputer Universitas Megarezky" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Beranda publik</b>Pintu masuk Portal OBE FIKOM UNIMERZ dengan ringkasan kurikulum dan akses cepat panduan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/02-kurikulum-publik.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/02-kurikulum-publik.webp" alt="Halaman informasi kurikulum publik SIMPOBE" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Kurikulum publik</b>Daftar struktur kurikulum, profil lulusan, dan sebaran mata kuliah tanpa perlu login.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/03-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/03-login.webp" alt="Halaman masuk SIMPOBE" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Halaman masuk</b>Autentikasi Jetstream dengan verifikasi sesi untuk Admin, Dekan, Kaprodi, Sekprodi, dan Dosen.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Kurikulum, matriks &amp; RPS</h3>
+          <span class="badge">4 layar</span>
+          <p>Pengelolaan struktur OBE dari tabel profil lulusan hingga penyusunan RPS dengan dukungan ekspor multi-format.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/04-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/04-dashboard.webp" alt="Dashboard OBE menampilkan 57 MK, 5 Profil Lulusan, dan 13 CPL" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard OBE</b>Ringkasan kurikulum aktif (57 MK, 168 SKS, 5 PL, 13 CPL) dan pintasan ke modul utama.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/05-kurikulum.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/05-kurikulum.webp" alt="Halaman ringkasan manajemen kurikulum OBE" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Manajemen kurikulum</b>Pengelolaan versi kurikulum aktif, tahun berlaku, dan keterkaitan komponen capaian.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/06-cpl-mk.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/06-cpl-mk.webp" alt="Matriks pemetaan CPL terhadap Mata Kuliah" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Pemetaan CPL–MK</b>Matriks relasi antara Capaian Pembelajaran Lulusan dan seluruh mata kuliah prodi.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/07-rps.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/07-rps.webp" alt="Daftar RPS dengan tombol ekspor PDF, DOCX, Excel, dan Moodle MBZ" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Daftar &amp; penyusunan RPS</b>Manajemen RPS per mata kuliah lengkap dengan review log dan ekspor PDF, DOCX, Excel, serta Moodle MBZ.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Evaluasi capaian &amp; portofolio</h3>
+          <span class="badge">4 layar</span>
+          <p>Pengolahan nilai komponen mahasiswa menjadi evaluasi CPMK, ketercapaian CPL per angkatan, analisis capaian, dan verifikasi portofolio berjenjang.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/08-evaluasi-cpmk.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/08-evaluasi-cpmk.webp" alt="Halaman evaluasi ketercapaian CPMK per mata kuliah" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Evaluasi CPMK</b>Perhitungan ketercapaian CPMK berdasarkan bobot komponen kehadiran, tugas, kuis, praktik, UTS, dan UAS.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/09-ketercapaian-cpl.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/09-ketercapaian-cpl.webp" alt="Halaman ketercapaian CPL per mahasiswa dan angkatan" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Ketercapaian CPL</b>Filter angkatan, prodi, dan kelas untuk memantau skor CPL01–CPL13 tiap mahasiswa.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/10-analisis-cpl.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/10-analisis-cpl.webp" alt="Halaman analisis capaian CPL dan ekspor laporan PDF" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Analisis CPL</b>Agregasi analisis capaian lulusan untuk bahan evaluasi kurikulum dan unduh laporan PDF.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/simpobe/11-portofolio.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/simpobe/11-portofolio.webp" alt="Halaman portofolio perkuliahan dengan status verifikasi Kaprodi dan Dekan" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Portofolio perkuliahan</b>Pengumpulan bukti perkuliahan (RPS, bahan ajar, sampel tugas, nilai) dengan alur verifikasi Kaprodi dan Dekan.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Alur data kurikulum hingga evaluasi</h2>
+      <p class="sub">Setiap tahap OBE dikunci lewat tabel relasi sehingga evaluasi nilai selalu merujuk pada pemetaan kurikulum yang sah.</p>
+      <table class="spec-table">
+        <caption>Rantai relasi inti di dalam SIMPOBE</caption>
+        <tbody>
+          <tr>
+            <th scope="row">1. Pemetaan struktur</th>
+            <td>Profil Lulusan (PL) → CPL Prodi → Bahan Kajian (BK) → Mata Kuliah (MK) → CPMK & Sub-CPMK, masing-masing memiliki tabel pivot pemetaan (<code>cpl_pl</code>, <code>cpl_bk</code>, <code>bk_mk</code>, <code>cpl_mk</code>, <code>cpl_bk_mk</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Perencanaan RPS</th>
+            <td>Dosen menyusun RPS per pertemuan, tugas, dan ujian pada tabel <code>rps</code>, <code>rps_details</code>, <code>rps_tugas</code>, dan <code>rps_ujians</code> beserta riwayat telaah (<code>rps_review_logs</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Ekspor multi-format</th>
+            <td>Satu sumber RPS dapat diekspor ke PDF resmi, dokumen Word (DOCX), template Excel nilai panjang, PDF kelengkapan, dan arsip kursus Moodle (<code>.mbz</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">4. Penilaian &amp; verifikasi</th>
+            <td>Nilai komponen diimpor dan dihitung otomatis menjadi capaian CPMK/CPL, lalu dirangkum dalam portofolio mata kuliah yang melalui verifikasi berjenjang Kaprodi dan Dekan.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Kondisi kode saat studi kasus ditulis</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 12, Livewire 3.6, Laravel Jetstream 5.4, Fortify, Sanctum, Tailwind CSS v3, Vite 6, MariaDB.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ukuran basis kode</th>
+            <td>47 tabel database, 59 berkas migrasi, 34 model Eloquent, 207 rute terdaftar.</td>
+          </tr>
+          <tr>
+            <th scope="row">Peran pengguna</th>
+            <td>Admin, Dekan, Kaprodi, Sekprodi, dan Dosen dengan penguncian cakupan program studi pada profil login.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pelacakan &amp; sesi</th>
+            <td>Dilengkapi Session Manager khusus level admin serta log akses pengguna dan statistik pengunjung kurikulum publik.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Tantangan utama sistem OBE bukan tampilan dashboard, melainkan menjaga konsistensi relasi antar tabel pemetaan ketika kurikulum berubah di tengah jalan. Memisahkan kurikulum lewat <code>kurikulum_id</code> di setiap tabel pemetaan mencegah perubahan kurikulum baru merusak histori angkatan lama.</p>
+          <p>Menyediakan ekspor ke format yang sudah biasa dipakai dosen — terutama DOCX, Excel nilai panjang, dan paket Moodle MBZ — jauh lebih efektif mendorong adopsi dibanding memaksa seluruh alur kerja berubah sekaligus.</p>
+        </div>
+        <div>
+          <p>Pada versi basis data sampel, portofolio dan komponen nilai menunjukkan betapa pentingnya validasi bobot penilaian sebelum impor massal agar perhitungan ketercapaian CPL tidak meleset.</p>
+          <p>Tahap pengembangan lanjutan yang relevan: integrasi langsung KRS dan nilai dari SIAKAD kampus lewat API agar dosen tidak perlu mengimpor ulang daftar mahasiswa tiap semester.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="../index.html#karya">
+      <span class="dir">Kembali ke</span>
+      <span class="name">Semua karya</span>
+    </a>
+    <a class="to-right" href="sadar-diri.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">SADAR DIRI</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROTASI · Aplikasi Android pemantauan tekanan darah ibu hamil · Rada Labs</title>
+<meta name="description" content="Studi kasus ROTASI (ROda panTAu tenSI): aplikasi Android Flutter offline-first untuk pemantauan mandiri tekanan darah ibu hamil, roda klasifikasi risiko 6 zona, protokol ANC Buku KIA 2025, dan kontak bidan via WhatsApp.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/rotasi.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ROTASI · Pemantauan mandiri tekanan darah ibu hamil">
+<meta property="og:description" content="Aplikasi Android Flutter offline-first dengan SQLite lokal, roda klasifikasi risiko 6 zona, panduan Buku KIA 2025, dan konsultasi bidan via WhatsApp.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/rotasi/03-beranda.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "ROTASI",
+  "description": "Aplikasi Android Flutter offline-first untuk pemantauan mandiri tekanan darah ibu hamil dan pencegahan preeklamsia.",
+  "author": {"@type": "Person", "name": "Rahmat Dani S."},
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#mobile">Aplikasi Android</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">ROTASI</span>
+      </nav>
+      <h1 class="pd-title">ROTASI</h1>
+      <p class="lead">ROda panTAu tenSI — aplikasi Android offline-first untuk pemantauan mandiri tekanan darah ibu hamil guna mendeteksi dini risiko preeklamsia, lengkap dengan protokol pengukuran ganda AHA 2025, panduan Buku KIA 2025, dan jalur cepat hubungi bidan via WhatsApp.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Android</b> Flutter · Dart</span>
+        <span><b>Offline-First</b> SQLite · Auto Sync</span>
+        <span><b>6 zona</b> Roda Risiko Preeklamsia</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 6 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Pemantauan tekanan darah ibu hamil di wilayah dengan jaringan internet yang tidak selalu stabil membutuhkan aplikasi yang tetap berfungsi penuh tanpa sinyal. Jika pencatatan bergantung pada koneksi server, ibu hamil cenderung menunda input data dan riwayat tensi terputus saat jadwal kontrol ANC tiba.</p>
+        <p>ROTASI menjadikan basis data lokal <code>sqflite</code> sebagai sumber kebenaran utama. Setiap pengukuran mengikuti protokol 2× pengukuran berjeda 1 menit (AHA 2025), menghitung nilai rata-rata sistolik/diastolik otomatis, lalu memetakannya ke roda visual 6 zona (<em>Hipotensi, Normal, Waspada, Berisiko, Bahaya, Darurat</em>).</p>
+        <p>Ketika ponsel kembali mendapat koneksi, antrean lokal tersinkronisasi otomatis ke backend Laravel tanpa mengganggu pengguna. Jika hasil masuk zona tinggi (≥140/90 mmHg), ibu hamil dapat langsung mengetuk daftar bidan aktif dan mengirim ringkasan status melalui WhatsApp.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Catatan tekanan darah mandiri ibu hamil kerap tercecer di kertas atau gagal tersimpan saat sinyal lemah, sehingga deteksi dini tanda bahaya preeklamsia sebelum jadwal kunjungan bidan menjadi terlambat.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Pencatatan tensi, ANC K1–K6, stratifikasi risiko, booklet edukasi PDF, dan pengingat jadwal tetap berjalan 100% offline dengan sinkronisasi otomatis ke panel bidan saat daring.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Enam layar inti dari aplikasi Android ROTASI mulai dari pengenalan, beranda ibu hamil, pencatatan protokol 2× pengukuran, roda hasil 6 zona, distribusi grafik, hingga kontak bidan aktif. Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Alur pemantauan ibu hamil</h3>
+          <span class="badge">6 LAYAR</span>
+          <p>Dirancang dengan teks besar, warna kontras klinis, dan navigasi bawah 4 tab agar mudah dipakai ibu hamil setiap hari.</p>
+        </div>
+        <div class="shots is-phone">
+          <figure class="shot">
+            <a href="../assets/shots/rotasi/01-splash.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/rotasi/01-splash.webp" alt="Splash screen aplikasi ROTASI" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Splash screen</b>Pengenalan identitas ROda panTAu tenSI untuk pencegahan preeklamsia.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/rotasi/03-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/rotasi/03-beranda.webp" alt="Beranda aplikasi ROTASI" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Beranda ibu hamil</b>Status kelengkapan biodata KIA, stratifikasi risiko preeklamsia, dan ringkasan pengukuran harian.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/rotasi/04-ukur-tensi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/rotasi/04-ukur-tensi.webp" alt="Form Ukur Tensi ROTASI" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Form Ukur Tensi</b>Input sistolik/diastolik 2× pengukuran dengan pengingat aturan 10T Buku KIA 2025.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/rotasi/05-hasil.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/rotasi/05-hasil.webp" alt="Roda Hasil Pengukuran ROTASI" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Roda 6 Zona Risiko</b>Visualisasi jarum klasifikasi klinis, rata-rata 2× ukur, dan rekomendasi tindakan medis.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/rotasi/06-tekanan-darah.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/rotasi/06-tekanan-darah.webp" alt="Rekap & Distribusi Tekanan Darah ROTASI" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Distribusi &amp; Riwayat</b>Persentase setiap zona tekanan darah yang siap ditunjukkan ke bidan saat kontrol ANC.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/rotasi/10-hubungi-bidan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/rotasi/10-hubungi-bidan.webp" alt="Daftar Bidan Aktif ROTASI" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Hubungi Bidan</b>Daftar bidan aktif dengan tombol Chat WhatsApp otomatis berisi ringkasan status pasien.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap">
+      <h2 class="pd-h2">Arsitektur &amp; tumpukan teknologi</h2>
+      <table class="spec-table">
+        <caption class="sr-only">Spesifikasi teknis ROTASI</caption>
+        <tbody>
+          <tr><th>Mobile Framework</th><td>Flutter (Dart SDK <code>^3.13</code>) · Material Design · font lokal <code>PlusJakartaSans</code></td></tr>
+          <tr><th>Penyimpanan Lokal</th><td><code>sqflite</code> (SQLite) sebagai sumber kebenaran utama + <code>shared_preferences</code> + <code>uuid</code></td></tr>
+          <tr><th>Sinkronisasi &amp; API</th><td>Deteksi koneksi lewat <code>connectivity_plus</code> dan sinkronisasi latar belakang ke REST API Laravel via <code>http</code></td></tr>
+          <tr><th>Notifikasi &amp; Edukasi</th><td><code>flutter_local_notifications</code> + <code>timezone</code> untuk jadwal ukur harian; penampil booklet KIA offline via <code>pdfx</code></td></tr>
+          <tr><th>Integrasi Bidan</th><td>Tautan langsung WhatsApp via <code>url_launcher</code> dengan template pesan ringkasan hasil pengukuran terakhir</td></tr>
+          <tr><th>Pengujian</th><td><code>flutter_test</code> + <code>sqflite_common_ffi</code> untuk memverifikasi logika klasifikasi zona dan penyimpanan SQLite</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Untuk aplikasi kesehatan lapangan, kejelasan visual lebih menentukan keselamatan dibanding banyaknya grafik. Roda 6 zona dengan warna tegas membantu ibu hamil langsung mengenali kapan hasil pengukuran masih aman dan kapan harus segera menghubungi bidan.</p>
+          <p>Menyimpan UUID unik per catatan di SQLite sejak awal membuat sinkronisasi ulang saat jaringan tidak stabil tetap idempoten — tidak ada data tensi ganda meski permintaan sempat terputus di tengah jalan.</p>
+        </div>
+        <div>
+          <p>Menyatukan booklet KIA 2025 dalam bundel aset aplikasi memastikan materi edukasi dan panduan gerak janin tetap bisa dibaca tanpa kuota data.</p>
+          <p>Pengembangan berikutnya yang potensial adalah dukungan input otomatis dari tensimeter digital Bluetooth (BLE) agar risiko salah ketik angka sistolik/diastolik makin kecil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Aplikasi Android lain">
+    <a href="../index.html#mobile">
+      <span class="dir">Kembali ke</span>
+      <span class="name">Semua aplikasi Android</span>
+    </a>
+    <a class="to-right" href="ingatobat.html">
+      <span class="dir">Aplikasi berikutnya</span>
+      <span class="name">IngatObat</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

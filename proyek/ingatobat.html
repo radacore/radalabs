@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IngatObat · Aplikasi Android pengingat minum obat keluarga · Rada Labs</title>
+<meta name="description" content="Studi kasus IngatObat: aplikasi Android Flutter + Kotlin native untuk pengingat minum obat keluarga tanpa login wajib, dengan AlarmManager, foreground service, TTS, pelacakan stok obat, dan rekap kepatuhan.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/ingatobat.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IngatObat · Pengingat minum obat keluarga tanpa login">
+<meta property="og:description" content="Alarm Android native dengan AlarmManager, foreground service, TTS, pelacakan stok menipis, widget layar utama, dan backup ZIP lokal.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/ingatobat/02-obat-stok.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "IngatObat",
+  "description": "Aplikasi Android Flutter + Kotlin native pengingat minum obat keluarga tanpa login wajib dengan alarm presisi dan pelacakan stok.",
+  "author": {"@type": "Person", "name": "Rahmat Dani S."},
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#mobile">Aplikasi Android</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">IngatObat</span>
+      </nav>
+      <h1 class="pd-title">IngatObat</h1>
+      <p class="lead">Pengingat minum obat untuk seluruh anggota keluarga tanpa kewajiban login. Menggabungkan antarmuka Flutter yang ramah lansia dengan mesin alarm Kotlin native agar pengingat tetap berbunyi tepat waktu meski aplikasi ditutup atau ponsel di-restart.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Android</b> Flutter · Kotlin Native</span>
+        <span><b>8 modul</b> AlarmManager · Foreground Service</span>
+        <span><b>Offline</b> Drift SQLite · Backup ZIP</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Banyak aplikasi pengingat obat gagal di momen paling krusial: notifikasi tidak berbunyi saat ponsel masuk mode hemat daya (<em>Doze</em>), jadwal hilang setelah perangkat di-restart, atau pengguna lansia kesulitan melewati proses daftar akun di awal.</p>
+        <p>IngatObat langsung bisa dipakai tanpa login. Seluruh jadwal, profil anggota keluarga (misalnya Ibu dan Ayah), dosis, dan stok obat tersimpan lokal lewat <code>Drift</code> (SQLite3) dengan manajemen state <code>Riverpod 3</code>. Untuk keandalan alarm, aplikasi menyertakan jembatan 8 kelas Kotlin native — <code>AlarmScheduler</code>, <code>AlarmReceiver</code>, <code>AlarmService</code>, <code>BootReceiver</code>, hingga widget layar utama <code>AgendaWidgetProvider</code>.</p>
+        <p>Saat alarm berbunyi, pengguna mendapat aksi cepat satu ketuk (<em>sudah minum</em>, <em>tunda</em>, atau <em>lewati</em>), pembacaan suara Text-to-Speech (TTS), pengurangan stok otomatis, ekspor laporan kepatuhan PDF untuk dokter, serta pencadangan penuh dalam format ZIP.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Anggota keluarga dengan jadwal konsumsi obat rutin (hipertensi, diabetes, suplemen) sering melewatkan dosis atau kehabisan stok mendadak karena pengingat biasa tidak tahan mode hemat baterai Android.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Pengingat multi-anggota keluarga yang langsung jalan tanpa akun, tahan reboot lewat BootReceiver, dilengkapi widget beranda, peringatan stok menipis, dan laporan kepatuhan PDF.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Antarmuka utama IngatObat yang menonjolkan keterbacaan dosis, pengelompokan per anggota keluarga, sisa stok obat, serta persentase kepatuhan konsumsi. Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Manajemen obat, stok &amp; kepatuhan</h3>
+          <span class="badge">2 LAYAR</span>
+          <p>Dirancang bersih dengan kartu besar dan indikator warna peringatan agar mudah dipindai oleh pendamping maupun lansia.</p>
+        </div>
+        <div class="shots is-phone">
+          <figure class="shot">
+            <a href="../assets/shots/ingatobat/02-obat-stok.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/ingatobat/02-obat-stok.webp" alt="Daftar Obat dan Stok IngatObat" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Obat &amp; Stok Keluarga</b>Pengelompokan obat per anggota keluarga lengkap dengan dosis, takaran, dan indikator stok menipis.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/ingatobat/03-riwayat.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/ingatobat/03-riwayat.webp" alt="Riwayat dan Laporan Kepatuhan IngatObat" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Riwayat &amp; Laporan Kepatuhan</b>Rekap persentase kepatuhan (minum, terlewat, dilewati) serta fitur koreksi log harian per jadwal.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap">
+      <h2 class="pd-h2">Arsitektur &amp; tumpukan teknologi</h2>
+      <table class="spec-table">
+        <caption class="sr-only">Spesifikasi teknis IngatObat</caption>
+        <tbody>
+          <tr><th>Mobile Framework</th><td>Flutter (Dart SDK <code>^3.13</code>) · State management <code>flutter_riverpod</code> v3</td></tr>
+          <tr><th>Database Lokal</th><td><code>drift</code> + <code>sqlite3</code> (typed SQL reaktif untuk anggota keluarga, obat, jadwal, dan log konsumsi)</td></tr>
+          <tr><th>Engine Alarm Native</th><td>8 kelas Kotlin Android: <code>AlarmScheduler</code>, <code>AlarmReceiver</code>, <code>AlarmService</code> (foreground + TTS), <code>AlarmStore</code>, <code>BootReceiver</code>, <code>Notifier</code></td></tr>
+          <tr><th>Widget &amp; Background</th><td><code>AgendaWidgetProvider</code> untuk widget jadwal layar utama + <code>workmanager</code> untuk penjadwalan berkala</td></tr>
+          <tr><th>Laporan &amp; Cadangan</th><td>Ekspor rekap kepatuhan PDF (<code>pdf</code> + <code>share_plus</code>), kompresi foto obat (<code>flutter_image_compress</code>), dan backup/restore ZIP (<code>archive</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Plugin notifikasi lintas platform saja tidak cukup untuk kasus alarm obat yang harus presisi di Android 13–15. Menulis lapisan Kotlin native langsung dengan <code>AlarmManager</code>, foreground service, dan <code>BootReceiver</code> memberi kontrol penuh terhadap pembatasan latar belakang pabrikan ponsel.</p>
+          <p>Menyimpan jadwal di <code>AlarmStore</code> native yang selaras dengan tabel <code>Drift</code> memastikan alarm tetap terjadwal ulang otomatis tepat setelah ponsel menyala kembali.</p>
+        </div>
+        <div>
+          <p>Membuat mode offline tanpa login sebagai pengalaman utama justru menurunkan hambatan adopsi — anggota keluarga bisa memasang jadwal obat orang tua dalam hitungan menit.</p>
+          <p>Fitur backup ZIP lokal memberi rasa aman saat berganti ponsel tanpa harus memaksa data medis keluarga tersimpan di server pihak ketiga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Aplikasi Android lain">
+    <a href="rotasi.html">
+      <span class="dir">Aplikasi sebelumnya</span>
+      <span class="name">ROTASI</span>
+    </a>
+    <a class="to-right" href="ecosort.html">
+      <span class="dir">Aplikasi berikutnya</span>
+      <span class="name">EcoSort</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

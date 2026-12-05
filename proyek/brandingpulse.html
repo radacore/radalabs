@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrandingPulse · Situs jasa brand identity dengan admin React dan API Go · Rada Labs</title>
+<meta name="description" content="Studi kasus BrandingPulse: monorepo situs layanan desain logo &amp; brand identity dengan Astro, panel admin React SPA, backend Go chi, PostgreSQL, dan deploy VPS native.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/brandingpulse.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BrandingPulse · Situs jasa brand identity dengan admin React dan API Go">
+<meta property="og:description" content="Monorepo situs layanan brand identity: situs publik Astro super cepat, panel admin React 15 halaman, API Go chi 48 rute, dan PostgreSQL.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/brandingpulse/01-beranda.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "BrandingPulse",
+  "description": "Studi kasus BrandingPulse: monorepo situs layanan desain logo & brand identity dengan Astro, panel admin React SPA, backend Go chi, PostgreSQL, dan deploy VPS native.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">BrandingPulse</span>
+      </nav>
+      <h1 class="pd-title">BrandingPulse</h1>
+      <p class="lead">Situs produksi layanan desain logo dan identitas merek dengan harga USD ($49 / $149 / $399). Dibangun sebagai monorepo berisi situs publik Astro, panel admin React SPA (15 halaman), API Go (chi) dengan 48 rute, PostgreSQL, serta skrip deploy native ke satu VPS Nginx + systemd.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Platform</span>
+        <span><b>10 tabel</b> 48 rute Go API · 15 halaman admin</span>
+        <span><b>Astro · Go</b> React Admin · PostgreSQL · Nginx</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 7 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Situs agensi desain untuk pasar internasional menuntut dua hal yang sering bertolak belakang: halaman publik harus sangat cepat, ramah SEO, dan ringan dimuat dari mana saja; sementara tim internal butuh CMS lengkap untuk mengelola portofolio, studi kasus, artikel blog, testimoni, serta papan order klien.</p>
+        <p>BrandingPulse memisahkan keduanya secara bersih dalam satu monorepo. Bagian publik dibangun dengan <strong>Astro</strong> agar halaman mendarat sebagai HTML statis yang sangat ringan; panel manajemen di <code>/admin/</code> dibangun dengan <strong>React SPA</strong>; dan keduanya berbicara ke satu <strong>API Go (chi)</strong> yang menyimpan data di <strong>PostgreSQL</strong>.</p>
+        <p>Untuk keamanan konfigurasi, endpoint <code>GET /api/v1/settings</code> memakai <em>explicit allowlist</em> (<code>publicSettingsAllowlist</code>), sehingga kunci pengaturan internal baru tidak pernah secara tidak sengaja bocor ke publik.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Agensi jasa desain butuh situs berkecepatan tinggi dengan SEO kuat untuk pasar global sekaligus alur pemesanan paket, manajemen portofolio/studi kasus/blog, dan pelacakan progres order dalam satu kendali.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Monorepo produksi dengan lingkungan staging dan rilis terpisah, 48 endpoint Go API, 10 tabel PostgreSQL, 15 halaman admin termasuk Kanban board order, serta rilis berbasis tag Git ke VPS native.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Tujuh layar dari halaman publik produksi BrandingPulse (beranda, portofolio, studi kasus, blog, pemesanan paket, kontak, dan tentang). Klik untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Situs publik (Astro)</h3>
+          <span class="badge">7 layar</span>
+          <p>Seluruh halaman publik membaca konten terkurasi dari API Go dengan performa muat cepat dan struktur SEO lengkap.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/01-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/01-beranda.webp" alt="Beranda BrandingPulse jasa desain logo dan brand identity" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Beranda</b>Penawaran nilai utama, showcase karya, dan paket layanan dalam USD ($49 / $149 / $399).</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/02-portfolio.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/02-portfolio.webp" alt="Halaman galeri portofolio logo BrandingPulse" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Portofolio</b>Katalog karya desain logo dan identitas visual yang dikelola dinamis dari panel admin.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/03-case-studies.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/03-case-studies.webp" alt="Halaman studi kasus proyek branding" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Studi kasus</b>Ulasan mendalam proses perancangan identitas merek dan dampaknya bagi klien.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/04-blog.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/04-blog.webp" alt="Halaman daftar artikel blog branding" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Blog</b>Publikasi artikel edukasi branding untuk akuisisi trafik organik (SEO).</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/05-order.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/05-order.webp" alt="Formulir pemesanan paket desain logo BrandingPulse" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Halaman pemesanan</b>Alur pemilihan tier paket dan pengisian brief klien yang langsung masuk ke antrean order admin.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/06-kontak.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/06-kontak.webp" alt="Halaman kontak BrandingPulse" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Kontak</b>Kanal komunikasi langsung untuk konsultasi kebutuhan branding kustom.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/brandingpulse/07-tentang.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/brandingpulse/07-tentang.webp" alt="Halaman tentang studio BrandingPulse" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Tentang</b>Profil studio, proses kerja, dan nilai layanan.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Arsitektur monorepo &amp; kontrak API</h2>
+      <p class="sub">Empat folder utama dengan batas tanggung jawab yang tegas dan proses rilis otomatis.</p>
+      <table class="spec-table">
+        <caption>Struktur teknis BrandingPulse</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Backend Go (chi)</th>
+            <td>48 rute REST API dengan pembungkusan respons seragam <code>{ data, meta }</code> / <code>{ error }</code>, sanitasi konten, JWT auth, dan <code>publicSettingsAllowlist</code> untuk mencegah kebocoran kunci pengaturan.</td>
+          </tr>
+          <tr>
+            <th scope="row">Panel Admin (React)</th>
+            <td>15 halaman SPA di <code>/admin/</code>: Dashboard, Orders, Kanban Board, Portfolio, Case Studies (+ editor), Blog (+ editor), Clients, Testimonials, Categories, Identity, SEO, dan Settings — dengan normalisasi envelope API terpusat di <code>admin/src/api/client.ts</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Database PostgreSQL</th>
+            <td>10 tabel (<code>orders</code>, <code>order_status_history</code>, <code>portfolio_items</code>, <code>case_studies</code>, <code>blog_posts</code>, <code>client_logos</code>, <code>testimonials</code>, <code>categories</code>, <code>site_settings</code>, <code>users</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">Rilis native VPS</th>
+            <td>Skrip <code>deploy/deploy.sh</code> mengelola dua lingkungan (staging dari cabang <code>main</code> dan produksi dari Git tag rilis) memakai Nginx + systemd tanpa overhead kontainer.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Ringkasan implementasi produksi</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Astro (public), React + Vite + Tailwind (admin), Go 1.26 + chi router, PostgreSQL 16, Nginx, systemd.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Menerapkan <em>allowlist</em> eksplisit untuk pengaturan publik di sisi Go adalah kebiasaan kecil yang berdampak besar: pengembang bisa bebas menambah konfigurasi rahasia di tabel <code>site_settings</code> tanpa khawatir ikut terkirim ke browser pengunjung.</p>
+          <p>Menormalkan bentuk envelope API dan alias field di satu berkas klien (<code>admin/src/api/client.ts</code>) mencegah logika parsing berceceran di 15 halaman admin.</p>
+        </div>
+        <div>
+          <p>Kombinasi Astro untuk halaman publik dan React SPA terpisah untuk admin memberi yang terbaik dari dua dunia: muatan sangat cepat bagi calon klien di luar negeri dan antarmuka editor yang kaya bagi tim internal.</p>
+          <p>Rilis berbasis tag Git ke VPS tunggal dengan dua vhost (<code>dev</code> dan <code>prod</code>) menjaga proses uji sebelum tayang tetap disiplin tanpa menambah biaya infrastruktur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="pabalu-laptop.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">Pabalu Laptop</span>
+    </a>
+    <a class="to-right" href="tsc-vol5.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">Telkom School Cup Vol. V</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

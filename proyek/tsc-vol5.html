@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telkom School Cup Vol. V · Live score dan manajemen turnamen futsal 64 tim · Rada Labs</title>
+<meta name="description" content="Studi kasus Telkom School Cup Vol. V: aplikasi live score realtime, jadwal, klasemen, bracket knockout, statistik pemain, dan berita acara PDF untuk turnamen futsal 64 tim, 736 pemain, 128 laga, dan 501 gol di SMK Telkom Makassar.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/tsc-vol5.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Telkom School Cup Vol. V · Live score dan manajemen turnamen futsal 64 tim">
+<meta property="og:description" content="Dipakai nyata selama 9 hari turnamen (64 tim, 736 pemain, 128 pertandingan, 501 gol) dengan Laravel 12, React 18, Reverb WebSocket, dan 0% error 5xx.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/tsc-vol5/01-beranda.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Telkom School Cup Vol. V",
+  "description": "Aplikasi live score realtime, jadwal, klasemen, bracket knockout, statistik pemain, dan berita acara PDF untuk turnamen futsal 64 tim di SMK Telkom Makassar.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#karya">Karya</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Telkom School Cup Vol. V</span>
+      </nav>
+      <h1 class="pd-title">Telkom School Cup Vol. V</h1>
+      <p class="lead">Aplikasi web live score, jadwal, klasemen grup, bracket knockout, statistik top skor, dan berita acara PDF otomatis untuk turnamen futsal antarpelajar di SMK Telkom Makassar. Menangani 64 tim, 736 pemain, 128 laga, dan 501 gol dengan 51.260 request per 24 jam tanpa error server.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> 28 Sep – 6 Okt 2026</span>
+        <span><b>Web Realtime</b> Laravel 12 · React 18 · Reverb</span>
+        <span><b>64 tim · 128 laga</b> 736 pemain · 501 gol</span>
+        <span><b>92 rute</b> 17 tabel · 9 model · 9 test suite</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 7 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Pada edisi-edisi sebelumnya, turnamen futsal antarpelajar Telkom School Cup masih mengandalkan papan skor fisik, lembar kertas panitia, dan rekap spreadsheet manual yang baru diunggah ke Instagram setelah pertandingan berakhir. Suporter yang tidak berada di lapangan tidak bisa memantau jalannya laga maupun perubahan klasemen secara langsung.</p>
+        <p>Untuk Vol. V (<em>Sueno de Campeon</em>, 28 September – 6 Oktober 2026), dibangun sistem skor langsung berbasis <strong>Laravel 12, Inertia v2, React 18, dan Laravel Reverb WebSocket</strong> yang menjadi sumber kebenaran tunggal dua lapangan. Dua operator di pinggir lapangan mencatat gol, kartu, pelanggaran, dan adu penalti secara realtime; server menghitung klasemen grup, top skor, dan kemajuan bracket gugur secara otomatis.</p>
+        <p>Untuk menjaga performa saat ratusan penonton memantau skor bersamaan, endpoint JSON publik (<code>/api/v1/matches</code>, <code>/api/v1/matches/live</code>, <code>/standings</code>, <code>/bracket</code>) dipisahkan ke grup middleware API yang ramping tanpa beban session/Inertia, sementara panitia bisa langsung mencetak <strong>Berita Acara Pertandingan PDF</strong> resmi (DomPDF) tepat setelah peluit akhir.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Turnamen 64 tim dengan dua kategori (SMA/SMK &amp; SMP) yang berjalan paralel di dua lapangan sulit dipantau akurat bila masih memakai kertas dan rekap manual spreadsheet.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Seluruh 128 pertandingan (501 gol, 956 event laga) tercatat tuntas dengan 0,00% error 5xx pada beban 51.260 request/24 jam, menghasilkan berita acara PDF otomatis, klasemen dan bracket live, serta arsip data lengkap turnamen.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Enam layar antarmuka publik yang dijalankan lokal dengan dump database turnamen asli (64 tim, 736 pemain, 128 laga, 501 gol) ditambah satu keluaran PDF Berita Acara Pertandingan. Klik untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Antarmuka turnamen publik</h3>
+          <span class="badge">6 layar</span>
+          <p>Dirancang dengan tema gelap ala siaran olahraga agar nyaman dipantau dari layar ponsel suporter di pinggir lapangan maupun dari rumah.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/01-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/01-beranda.webp" alt="Beranda Telkom School Cup Vol V bertema Sueno de Campeon dengan navigasi live score, jadwal, bracket, dan klasemen" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Beranda turnamen</b>Identitas visual Sueno de Campeon, pintasan jadwal &amp; bracket, serta slot laga berikutnya.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/02-jadwal.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/02-jadwal.webp" alt="Halaman jadwal pertandingan per kategori SMA/SMK dan SMP serta filter tanggal 28 Sep hingga 6 Okt" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Jadwal &amp; hasil laga</b>Filter kategori SMA/SMP dan hari pertandingan (28 Sep – 6 Okt) lengkap dengan nomor lapangan dan skor.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/03-klasemen.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/03-klasemen.webp" alt="Klasemen sementara Grup A hingga H untuk kategori SMA/SMK dan SMP" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Klasemen grup otomatis</b>Peringkat Grup A–H per kategori (main, menang, seri, kalah, selisih gol, poin) dihitung langsung dari hasil laga.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/04-bagan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/04-bagan.webp" alt="Bracket knockout 16 Besar, 8 Besar, Semifinal, dan Final lengkap dengan skor adu penalti" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Bracket knockout</b>Bagan gugur 16 Besar hingga Final termasuk indikator adu penalti; pemenang otomatis maju ke babak berikutnya.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/05-statistik.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/05-statistik.webp" alt="Papan statistik top skor pemain kategori SMA dan SMP yang dihitung otomatis dari event laga" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Statistik top skor</b>Papan pencetak gol terbanyak kategori SMA dan SMP yang teragregasi otomatis dari 956 event laga.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/06-detail-laga.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/06-detail-laga.webp" alt="Halaman detail pertandingan menampilkan skor akhir dan linimasa gol, penalti, serta pelanggaran" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Linimasa detail laga</b>Rincian menit demi menit untuk gol, gol penalti, penalti gagal, gol bunuh diri, dan pelanggaran tiap tim.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Keluaran dokumen resmi</h3>
+          <span class="badge">1 dokumen</span>
+          <p>Selain panel admin (dashboard Recharts, kontrol live clock &amp; skor, editor bracket drag-and-drop dnd-kit, editor berita TipTap, dan galeri), setiap pertandingan langsung menghasilkan Berita Acara PDF siap tanda tangan.</p>
+        </div>
+        <div class="shots is-single">
+          <figure class="shot">
+            <a href="../assets/shots/tsc-vol5/07-berita-acara.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/tsc-vol5/07-berita-acara.webp" alt="Dokumen PDF Berita Acara Pertandingan SMK Telkom Makassar vs SMAIT Al-Fityan School Gowa" width="723" height="1024" loading="lazy"></a>
+            <figcaption><b>Berita acara PDF (DomPDF)</b>Dokumen resmi hasil laga, daftar pencetak gol, kartu, dan kolom tanda tangan wasit/kapten yang dicetak dari rute <code>/matches/{match}/report</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Skala operasional &amp; arsitektur realtime</h2>
+      <p class="sub">Seluruh angka operasional diambil dari dump database produksi turnamen dan snapshot analitik Cloudflare 4 Oktober 2026.</p>
+      <table class="spec-table">
+        <caption>Statistik produksi dan keputusan arsitektur</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Peserta &amp; laga</th>
+            <td><strong>64 tim</strong> (32 SMA/SMK dengan 370 pemain, 32 SMP dengan 366 pemain), total <strong>736 pemain</strong> dan <strong>128 pertandingan</strong> berstatus selesai.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kejadian pertandingan</th>
+            <td><strong>956 event laga</strong> terekam — terdiri dari <strong>501 gol</strong> (rata-rata 3,9 gol/laga oleh 240 pencetak gol berbeda), kartu kuning/merah, pelanggaran, dan adu penalti.</td>
+          </tr>
+          <tr>
+            <th scope="row">Trafik &amp; stabilitas</th>
+            <td><strong>51.260 request / 24 jam</strong> (411,33 MB transfer, 837 visits) di balik Cloudflare dengan <strong>0,00% error 5xx</strong> dan efektivitas cache aset layak-cache 96,2%.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pemisahan API polling</th>
+            <td>Endpoint JSON publik (<code>/api/v1/matches</code>, <code>/matches/live</code>, <code>/standings</code>, <code>/bracket</code>, <code>/statistics/top</code>) dipisahkan ke <code>routes/api.php</code> tanpa session/Inertia agar ringan saat ramai, dipadukan dengan push realtime Laravel Reverb.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Ringkasan teknis arsitektur aplikasi</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 12, Inertia v2, React 18, TypeScript, Vite 7, Tailwind CSS v4, Laravel Reverb 1.x + Echo + pusher-js, Recharts (dashboard), dnd-kit (editor bracket), TipTap (editor berita), DomPDF (berita acara), MySQL 8, S3 Neva Objects.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ukuran</th>
+            <td>17 tabel database, 21 migrasi, 9 model Eloquent (<code>Team</code>, <code>Player</code>, <code>TournamentMatch</code>, <code>MatchEvent</code>, <code>News</code>, <code>GalleryAlbum</code>, <code>GalleryPhoto</code>, <code>Setting</code>, <code>User</code>), 92 rute, 9 berkas pengujian.</td>
+          </tr>
+          <tr>
+            <th scope="row">Infrastruktur ramping</th>
+            <td>Session, cache, dan queue berjalan di MySQL (tanpa Redis/Horizon/Telescope) di atas Ubuntu 24.04 + Nginx + PHP-FPM + Cloudflare.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Memisahkan rute JSON publik dari grup middleware session/Inertia membuat beban polling skor langsung jauh lebih ringan di satu VPS tanpa perlu menambah Redis — terbukti sanggup menahan 51.260 request dalam sehari dengan 0% error 5xx.</p>
+          <p>Pada situasi lapangan yang cepat, data mentah dari operator tidak selalu seragam (misalnya penulisan label grup dan nomor punggung pemain). Validasi dropdown terstruktur untuk edisi berikutnya akan langsung menjaga kebersihan data sejak input pertama.</p>
+        </div>
+        <div>
+          <p>Fitur yang paling membantu panitia di lapangan bukan hanya papan skor live, melainkan tombol cetak <strong>Berita Acara Pertandingan PDF</strong> otomatis yang langsung siap ditandatangani wasit begitu peluit akhir berbunyi.</p>
+          <p>Audit trafik Cloudflare pasca-turnamen juga memberi pelajaran berharga: sepertiga request ternyata datang dari beacon analitik, bukan pengguna asli, sehingga optimasi telemetri dan caching aset bisa dilakukan lebih tepat sasaran.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="brandingpulse.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">BrandingPulse</span>
+    </a>
+    <a class="to-right" href="desa-bantilang.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">Desa Bantilang</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

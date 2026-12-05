@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desa Bantilang · Portal informasi, data wilayah, dan layanan mandiri desa · Rada Labs</title>
+<meta name="description" content="Studi kasus Portal Desa Bantilang (Kecamatan Towuti, Kabupaten Luwu Timur): implementasi sistem informasi desa berbasis OpenSID untuk publikasi berita, produk hukum, data kependudukan per dusun, peta wilayah Leaflet, dan layanan mandiri warga.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/desa-bantilang.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Desa Bantilang · Portal informasi dan layanan mandiri desa">
+<meta property="og:description" content="Portal resmi Desa Bantilang, Kec. Towuti, Kab. Luwu Timur: berita desa, produk hukum, statistik penduduk 3 dusun, peta Leaflet, dan layanan mandiri berbasis NIK &amp; PIN.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/desa/01-beranda.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Portal Desa Bantilang",
+  "description": "Implementasi sistem informasi desa dan portal layanan mandiri warga Desa Bantilang, Kecamatan Towuti, Kabupaten Luwu Timur.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#karya">Karya</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Desa Bantilang</span>
+      </nav>
+      <h1 class="pd-title">Desa Bantilang</h1>
+      <p class="lead">Portal informasi dan sistem informasi desa resmi untuk Desa Bantilang, Kecamatan Towuti, Kabupaten Luwu Timur, Sulawesi Selatan. Menyajikan berita desa, program kerja, produk hukum, data kependudukan per dusun, peta wilayah interaktif, serta akses Layanan Mandiri warga.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Sistem Informasi Desa</span>
+        <span><b>3 dusun</b> Bantilang · Reta · Lakona</span>
+        <span><b>OpenSID</b> PHP · MySQL · Leaflet</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 7 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Desa Bantilang terletak di kawasan pesisir Danau Towuti, Kabupaten Luwu Timur, sehingga transparansi informasi pemerintahan dan kemudahan akses administrasi bagi warga yang tersebar di tiga dusun (Dusun Bantilang, Dusun Reta, dan Dusun Lakona) menjadi kebutuhan nyata.</p>
+        <p>Portal ini mengimplementasikan dan mengonfigurasi <strong>OpenSID 22.11</strong> dengan tema publik <strong>Esensi</strong> agar informasi publik — mulai dari profil desa, struktur pemerintahan, berita kegiatan, arsip produk hukum (SK Kades &amp; Perdes), hingga grafik statistik penduduk dan peta desa — dapat diakses terbuka oleh warga maupun instansi terkait tanpa login.</p>
+        <p>Selain kanal informasi publik, sistem juga memisahkan dua gerbang terautentikasi: <strong>Layanan Mandiri</strong> bagi warga menggunakan NIK dan PIN (atau scan e-KTP), serta <strong>Panel Admin</strong> bagi perangkat desa untuk mengelola kependudukan, surat-menyurat, publikasi, dan data spasial.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Informasi kegiatan desa, peraturan desa (Perdes/SK), serta data kependudukan per dusun sebelumnya sulit diakses cepat oleh masyarakat dan pihak kecamatan tanpa mendatangi kantor desa secara langsung.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Satu portal resmi desa yang menyatukan publikasi berita, direktori produk hukum yang bisa disaring per jenis dan tahun, tabel kependudukan 3 dusun, peta desa berbasis OpenStreetMap, dan portal Layanan Mandiri warga.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Tujuh layar dari portal publik, peta wilayah, layanan mandiri warga, dan gerbang admin Desa Bantilang. Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Portal informasi publik</h3>
+          <span class="badge">5 layar</span>
+          <p>Halaman terbuka tanpa login: beranda utama, indeks berita desa, direktori produk hukum, statistik kependudukan per dusun, dan peta desa interaktif.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/desa/01-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/01-beranda.webp" alt="Beranda Portal Desa Bantilang Kecamatan Towuti Kabupaten Luwu Timur" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Beranda portal desa</b>Slider berita utama, kategori artikel, grafik jumlah penduduk, dan navigasi ke profil serta layanan desa.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/desa/07-berita.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/07-berita.webp" alt="Halaman daftar Berita Desa Bantilang beserta video profil dan kegiatan PKK" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Berita &amp; kegiatan desa</b>Publikasi kegiatan desa, video profil desa, dan dokumentasi pemberdayaan masyarakat.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/desa/05-peraturan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/05-peraturan.webp" alt="Halaman Produk Hukum Desa Bantilang dengan filter jenis SK Kades dan Perdes serta tahun" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Produk hukum &amp; regulasi</b>Arsip SK Kades, RPJMDes, dan Perdes keuangan desa dengan filter jenis, tahun, dan pencarian judul.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/desa/03-data-wilayah.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/03-data-wilayah.webp" alt="Tabel Data Penduduk Menurut Populasi Per Wilayah Dusun Bantilang, Reta, dan Lakona" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Data penduduk per wilayah</b>Rekap jumlah KK, laki-laki, dan perempuan pada 3 dusun (Bantilang, Reta, Lakona) beserta menu statistik keluarga &amp; bantuan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/desa/04-peta.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/04-peta.webp" alt="Peta Desa Bantilang interaktif berbasis Leaflet dan OpenStreetMap di tepi Danau Towuti" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Peta desa interaktif</b>Peta wilayah Desa Bantilang di kawasan Danau Towuti menggunakan Leaflet + OpenStreetMap dengan kontrol layer.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Layanan mandiri &amp; panel perangkat</h3>
+          <span class="badge">2 layar</span>
+          <p>Dua pintu autentikasi terpisah: warga masuk dengan NIK dan PIN untuk layanan mandiri, sedangkan operator desa masuk ke panel administrasi OpenSID.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/desa/02-layanan-mandiri.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/02-layanan-mandiri.webp" alt="Halaman masuk Layanan Mandiri Desa Bantilang menggunakan NIK dan PIN atau e-KTP" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Layanan Mandiri warga</b>Autentikasi berbasis NIK dan PIN (mendukung opsi masuk dengan e-KTP dan pemulihan PIN) untuk akses mandiri warga.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/desa/06-login-admin.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/desa/06-login-admin.webp" alt="Halaman login panel administrasi perangkat Desa Bantilang" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Login perangkat desa</b>Akses administrasi untuk pengelolaan data penduduk, layanan surat, produk hukum, dan publikasi konten desa.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Cakupan fitur &amp; arsitektur</h2>
+      <p class="sub">Mengutamakan kestabilan ekosistem sistem informasi desa terbuka agar mudah dirawat oleh operator desa dalam jangka panjang.</p>
+      <table class="spec-table">
+        <caption>Modul yang diaktifkan dan disesuaikan untuk Desa Bantilang</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Informasi publik</th>
+            <td>Profil desa, pemerintahan desa, indeks berita desa, program kerja, pencarian artikel, serta widget statistik jumlah penduduk di beranda.</td>
+          </tr>
+          <tr>
+            <th scope="row">Statistik &amp; transparansi</th>
+            <td>Data penduduk menurut populasi per wilayah (Dusun Bantilang, Dusun Reta, Dusun Lakona), statistik keluarga, statistik bantuan, dan direktori produk hukum (Perdes &amp; SK Kades).</td>
+          </tr>
+          <tr>
+            <th scope="row">Peta spasial</th>
+            <td>Peta interaktif berbasis Leaflet.js &amp; OpenStreetMap untuk memvisualisasikan batas wilayah dan titik lokasi penting desa.</td>
+          </tr>
+          <tr>
+            <th scope="row">Layanan Mandiri</th>
+            <td>Akses warga memakai NIK + PIN yang diterbitkan operator desa (termasuk opsi e-KTP dan lupa PIN) terpisah penuh dari login admin perangkat desa.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Tumpukan teknologi dan penyesuaian</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Platform</th>
+            <td>OpenSID v22.11 (PHP / CodeIgniter), tema publik Esensi v22.08, MySQL/MariaDB.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pemetaan</th>
+            <td>Leaflet.js + tile OpenStreetMap untuk peta wilayah desa dan kontrol layer spasial.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pengelolaan</th>
+            <td>Struktur menu, identitas desa (Kec. Towuti, Kab. Luwu Timur), data wilayah 3 dusun, serta arsip regulasi dikonfigurasi agar siap dioperasikan mandiri oleh aparat desa.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Untuk instansi desa dengan keterbatasan tim IT internal, memilih platform terbuka yang sudah teruji seperti OpenSID lalu mengonfigurasi tema, data wilayah, produk hukum, dan alur operatornya jauh lebih berkelanjutan daripada memaksa membangun CMS dari nol yang sulit dilanjutkan saat perangkat desa berganti.</p>
+        </div>
+        <div>
+          <p>Penataan data awal — seperti pembagian tiga dusun, pengelompokan kategori berita/program kerja/peraturan desa, dan pencatatan arsip Perdes &amp; SK Kades — menentukan apakah portal benar-benar dipakai warga atau sekadar menjadi halaman pajangan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="tsc-vol5.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">Telkom School Cup Vol. V</span>
+    </a>
+    <a class="to-right" href="../index.html#kontak">
+      <span class="dir">Punya proyek serupa?</span>
+      <span class="name">Hubungi saya</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

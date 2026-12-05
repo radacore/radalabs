@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILADESA Kampala · Chatbot layanan persuratan desa dengan NLP lokal · Rada Labs</title>
+<meta name="description" content="Studi kasus SILADESA (Persuratan Desa Kampala, Jeneponto): chatbot layanan surat desa berbahasa Indonesia informal menggunakan TF-IDF + LinearSVC tanpa API LLM berbayar, panel verifikasi berjenjang, dan PDF ber-QR.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/siladesa.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SILADESA Kampala · Chatbot layanan persuratan desa dengan NLP lokal">
+<meta property="og:description" content="Warga mengurus surat lewat percakapan tanpa akun; model NLP lokal (akurasi 88,6%, 18 intent) berjalan di VPS kecil tanpa biaya API LLM.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/siladesa/01-beranda-chatbot.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SILADESA Kampala",
+  "description": "Studi kasus SILADESA (Persuratan Desa Kampala, Jeneponto): chatbot layanan surat desa berbahasa Indonesia informal menggunakan TF-IDF + LinearSVC tanpa API LLM berbayar, panel verifikasi berjenjang, dan PDF ber-QR.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">SILADESA Kampala</span>
+      </nav>
+      <h1 class="pd-title">SILADESA Kampala</h1>
+      <p class="lead">Sistem layanan persuratan Desa Kampala, Kecamatan Arungkeke, Kabupaten Jeneponto. Warga bertanya syarat atau mengajukan surat lewat chatbot bahasa Indonesia informal tanpa membuat akun, operator memverifikasi di panel, Sekdes menerbitkan PDF bertanda tangan + QR verifikasi, dan Kepala Desa bisa mencabut dokumen bermasalah.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web · Chatbot</b> FastAPI + NLP Lokal</span>
+        <span><b>88,6% akurasi</b> 18 intent · 551 data latih</span>
+        <span><b>23 tabel</b> SQLite + Alembic · 15 test suite</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 10 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Mengurus surat keterangan domisili, SKTM, surat usaha, atau surat pengantar di desa sering membuat warga harus bolak-balik hanya karena lupa syarat atau salah membawa berkas. Di sisi lain, membangun chatbot desa berbasis API LLM komersial akan membebani anggaran desa setiap bulan dan bergantung pada koneksi luar.</p>
+        <p>SILADESA memilih pendekatan <strong>NLP lokal</strong> menggunakan <code>TF-IDF + LinearSVC</code> (scikit-learn) yang dilatih langsung dari dataset percakapan warga. Model aktif versi <code>v20261017235741</code> mencapai akurasi uji <strong>88,6%</strong> dan Macro F1 <strong>0,885</strong> lewat 5-fold stratified cross-validation pada 551 sampel di 18 intent — dan cukup berjalan di satu VPS kecil 2 vCPU / 2 GB RAM.</p>
+        <p>Saat warga memasukkan NIK yang sudah pernah terdaftar, sistem mengenali data warga tersebut dan menampilkannya untuk dikonfirmasi, sehingga pengajuan berikutnya cukup menjawab 1 kolom khusus layanan, bukan mengisi ulang 14 kolom dari awal.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Warga harus datang berkali-kali ke kantor desa untuk menanyakan syarat dan mengurus surat, sementara aparat desa tidak punya rekam jejak digital, penomoran otomatis, maupun cara cepat membuktikan keaslian surat yang sudah terbit.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Layanan pengajuan surat lewat percakapan 24 jam tanpa login, pelacakan tiket + NIK mandiri, penerbitan PDF bertanda tangan &amp; QR verifikasi (/v/{token}), serta panel pelatihan ulang model NLP langsung dari browser.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sepuluh layar dari portal warga, halaman lacak tiket, dan panel petugas Desa Kampala dengan data operasional demo (25 pengajuan, 16 dokumen terbit, 1.017 pesan chat, 551 sampel latih). Klik untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Portal warga (Tanpa akun)</h3>
+          <span class="badge">2 layar</span>
+          <p>Warga langsung melihat katalog layanan surat, membuka widget chatbot &#x27;Tanya desa&#x27;, atau melacak status pengajuan dengan nomor tiket dan NIK.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/01-beranda-chatbot.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/01-beranda-chatbot.webp" alt="Beranda Persuratan Desa Kampala dengan daftar layanan surat dan tombol chatbot Tanya desa" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Beranda &amp; widget chatbot</b>Katalog 4 layanan surat utama lengkap dengan syarat dan tombol percakapan &#x27;Tanya desa&#x27;.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/03-lacak-surat.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/03-lacak-surat.webp" alt="Halaman lacak status pengajuan surat dengan nomor tiket dan NIK" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Lacak pengajuan</b>Pelacakan mandiri mewajibkan kombinasi nomor tiket (APP-2026-...) dan NIK pemohon demi privasi.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Panel petugas &amp; alur surat</h3>
+          <span class="badge">6 layar</span>
+          <p>Panel terpisah untuk Admin Teknis, Operator, Sekdes, dan Kepala Desa: memverifikasi pengajuan, mengatur jenis layanan, memantau laporan, dan audit log.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/04-admin-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/04-admin-login.webp" alt="Halaman masuk panel petugas Desa Kampala" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Login petugas</b>Autentikasi terpisah untuk Administrator Desa, Operator, Sekdes, dan Kepala Desa.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/05-admin-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/05-admin-dashboard.webp" alt="Dashboard ringkasan panel petugas Desa Kampala" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Ringkasan operasional</b>Ikhtisar pengajuan masuk, dokumen terbit, percakapan chatbot, dan aktivitas verifikasi QR.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/06-pengajuan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/06-pengajuan.webp" alt="Daftar pengajuan surat warga beserta status proses" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Daftar pengajuan</b>Antrean verifikasi operator hingga penerbitan PDF bertanda tangan dan pencabutan surat.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/07-layanan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/07-layanan.webp" alt="Manajemen jenis layanan surat dan kolom formulir dinamis" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Katalog layanan</b>Konfigurasi jenis surat, 64 field formulir dinamis, dan template surat.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/10-laporan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/10-laporan.webp" alt="Halaman laporan pelayanan persuratan desa" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Laporan layanan</b>Rekap volume layanan, waktu proses, dan statistik penggunaan kanal percakapan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/11-audit.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/11-audit.webp" alt="Halaman audit log aktivitas petugas" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Audit log</b>Pencatatan 106+ kejadian administratif termasuk penerbitan dan pencabutan dokumen.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Manajemen dataset &amp; model NLP</h3>
+          <span class="badge">2 layar</span>
+          <p>Petugas dapat menambah contoh kalimat warga yang gagal dikenali lalu melatih ulang model TF-IDF + LinearSVC langsung dari panel admin dalam hitungan detik.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/08-dataset-nlp.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/08-dataset-nlp.webp" alt="Halaman manajemen dataset latih NLP berisi 551 sampel di 18 intent" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dataset latih NLP</b>Pengelolaan 551 kalimat contoh warga pada 18 intent beserta pencarian dan kurasi pertanyaan gagal.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/siladesa/09-model-nlp.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/siladesa/09-model-nlp.webp" alt="Halaman evaluasi model NLP menampilkan akurasi 88,6%, Macro F1 0,885, dan metrik per intent" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Evaluasi &amp; latih ulang model</b>Metrik precision, recall, dan F1 per intent via 5-fold cross-validation; versi model lama tetap diarsipkan.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Keamanan, privasi &amp; verifikasi dokumen</h2>
+      <p class="sub">Dirancang dengan asumsi nomor tiket berurutan bisa ditebak dan URL verifikasi bisa dipindai siapa saja.</p>
+      <table class="spec-table">
+        <caption>Lapisan pengamanan yang diterapkan di SILADESA</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Lacak wajib tiket + NIK</th>
+            <td>Nomor tiket berurutan (<code>APP-2026-000123</code>) tidak cukup untuk melihat status; warga wajib memasukkan NIK yang cocok agar data orang lain tidak bocor.</td>
+          </tr>
+          <tr>
+            <th scope="row">Verifikasi QR tanpa PDF</th>
+            <td>Halaman <code>/v/{token}</code> menampilkan keaslian surat dengan NIK disamarkan dan tidak menyajikan PDF. Rate limit dipasang 20 req/menit untuk halaman publik dan 60 req/menit untuk API instansi.</td>
+          </tr>
+          <tr>
+            <th scope="row">Tautan unduh bertanda tangan</th>
+            <td>PDF surat yang sudah terbit hanya bisa diunduh melalui signed token yang kedaluwarsa otomatis dalam 7 hari, dan langsung diblokir jika surat dicabut Kepala Desa.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pengingat NIK aman</th>
+            <td>Warga yang sudah pernah mengajukan surat cukup mengonfirmasi data tersimpan setelah menyetujui persetujuan pemakaian data, memangkas 14 pertanyaan domisili menjadi 1 kolom.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Spesifikasi arsitektur dan pengujian</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Python, FastAPI, Jinja2, SQLAlchemy, Alembic, SQLite (WAL), scikit-learn (TF-IDF + LinearSVC + joblib), WeasyPrint/QR, siap webhook Telegram & WhatsApp (Fonnte).</td>
+          </tr>
+          <tr>
+            <th scope="row">Ukuran</th>
+            <td>23 tabel database, 7 migrasi Alembic, 12 modul service, 4 router (public, admin, api, webhooks).</td>
+          </tr>
+          <tr>
+            <th scope="row">Model NLP</th>
+            <td>551 sampel aktif, 18 intent, akurasi 88,6%, Macro F1 0,885, threshold confidence bertingkat (tinggi ≥ 0,65, rendah ≥ 0,40) dengan fallback ke pertanyaan gagal.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pengujian</th>
+            <td>15 berkas pytest mencakup NLP, alur chat, pengajuan, format surat, pejabat TTD, rate limit, audit regresi, dan webhook.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Untuk domain tertutup seperti layanan surat desa (18 intent), model klasik TF-IDF + LinearSVC jauh lebih dapat diprediksi, cepat (milidetik di CPU murah), nol biaya token bulanan, dan tidak berhalusinasi mengarang syarat surat yang salah.</p>
+          <p>Menyediakan halaman 'Pertanyaan gagal' dan tombol 'Latih model' di panel admin menutup loop perbaikan: kalimat warga yang belum dipahami hari ini bisa dimasukkan ke dataset dan langsung memperbaiki akurasi dalam beberapa detik.</p>
+        </div>
+        <div>
+          <p>Merancang batas keamanan sejak awal — seperti mewajibkan NIK saat melacak tiket dan menyamarkan NIK pada halaman verifikasi QR — membuat aplikasi aman dipakai untuk data kependudukan nyata.</p>
+          <p>Dengan adapter kanal di <code>app/channels/</code> dan webhook siap pakai, mesin percakapan yang sama tinggal disambungkan ke bot Telegram atau WhatsApp desa tanpa mengubah logika inti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="absensi-bbws.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">Absensi &amp; HR BBWS Pompengan Jeneberang</span>
+    </a>
+    <a class="to-right" href="mdr-tb.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">SRI-Predict / Klasifikasi MDR-TB</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

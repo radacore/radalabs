@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi &amp; HR BBWS Pompengan Jeneberang · Kepegawaian multi-kantor dengan PWA karyawan · Rada Labs</title>
+<meta name="description" content="Studi kasus Sistem Absensi &amp; HR BBWS Pompengan Jeneberang: absensi GPS dan selfie multi-wilayah, cuti, lembur, perjalanan dinas, jadwal shift, dan penyimpanan S3.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/absensi-bbws.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Absensi &amp; HR BBWS Pompengan Jeneberang · Kepegawaian multi-kantor dengan PWA karyawan">
+<meta property="og:description" content="Aplikasi kepegawaian multi-kantor dengan Laravel 13, React 19, Inertia v3, PWA karyawan, dan 28 berkas pengujian otomatis.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/absensi/02-dashboard.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Absensi & HR BBWS Pompengan Jeneberang",
+  "description": "Studi kasus Sistem Absensi & HR BBWS Pompengan Jeneberang: absensi GPS dan selfie multi-wilayah, cuti, lembur, perjalanan dinas, jadwal shift, dan penyimpanan S3.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Absensi &amp; HR BBWS Pompengan Jeneberang</span>
+      </nav>
+      <h1 class="pd-title">Absensi &amp; HR BBWS Pompengan Jeneberang</h1>
+      <p class="lead">Sistem absensi dan manajemen kepegawaian multi-wilayah untuk BBWS Pompengan Jeneberang. Menggabungkan panel admin desktop dengan aplikasi PWA karyawan untuk absensi GPS dan swafoto, pengajuan cuti, izin pulang cepat, lembur, jadwal shift, serta perjalanan dinas.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web · PWA</b> Desktop admin + Mobile karyawan</span>
+        <span><b>26 tabel</b> 17 model · 37 controller · 28 test suite</span>
+        <span><b>Laravel 13</b> Inertia v3 · React 19 · S3</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 14 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Instansi dengan banyak satuan kerja dan kantor lapangan seperti BBWS Pompengan Jeneberang tidak bisa mengandalkan satu mesin sidik jari di kantor pusat. Pegawai sering bertugas di beberapa wilayah, bekerja dalam pola shift, menjalani perjalanan dinas, atau mengajukan WFA.</p>
+        <p>Sistem ini memisahkan pengalaman kerja menjadi dua antarmuka dalam satu aplikasi: panel desktop bagi pengelola HR/admin untuk memantau kehadiran seluruh wilayah, mengatur pola shift, dan menyetujui pengajuan; serta antarmuka PWA khusus ponsel bagi pegawai untuk absen harian dengan validasi koordinat GPS dan foto selfie.</p>
+        <p>Seluruh unggahan foto absensi dan lampiran pengajuan disimpan langsung ke object storage S3-compatible (Neva Objects) sehingga server aplikasi tetap stateless dan mudah di-backup.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Pegawai tersebar di banyak lokasi kantor dan lapangan, membuat rekap kehadiran, pengecekan radius lokasi, persetujuan cuti/lembur/dinas, dan pengaturan shift sulit dipantau secara realtime.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Satu sistem absensi multi-kantor dengan validasi radius GPS + penandaan absen di luar radius, alur persetujuan cuti/WFA/lembur/dinas, audit log lengkap, serta 400+ pengujian otomatis yang memverifikasi aturan kehadiran.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Empat belas layar dari panel admin desktop (8 layar) dan PWA karyawan ponsel (6 layar). Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Panel admin &amp; HR (Desktop)</h3>
+          <span class="badge">8 layar</span>
+          <p>Pengelolaan pegawai, pantauan absensi lintas kantor, persetujuan cuti, pola shift, klaim dinas, dan pemetaan wilayah/site.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/absensi/01-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/01-login.webp" alt="Halaman masuk sistem Absensi BBWS Pompengan Jeneberang" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Halaman masuk</b>Satu gerbang login yang mengarahkan ke panel admin atau PWA karyawan sesuai peran.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/02-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/02-dashboard.webp" alt="Dashboard admin kehadiran harian BBWS" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard kehadiran</b>Ringkasan kehadiran harian, keterlambatan, izin, dan status pengajuan yang menunggu persetujuan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/03-karyawan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/03-karyawan.webp" alt="Manajemen daftar pegawai dan penempatan kantor" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Data pegawai</b>Direktori pegawai lengkap dengan penempatan wilayah, kantor, dan status kerja.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/04-absensi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/04-absensi.webp" alt="Log absensi harian dengan foto, koordinat, dan status radius" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Log absensi</b>Pemantauan check-in/check-out beserta indikator dalam atau di luar radius kantor.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/05-cuti.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/05-cuti.webp" alt="Halaman persetujuan cuti pegawai" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Manajemen cuti</b>Alur pengajuan dan persetujuan cuti berjenjang beserta lampiran.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/06-jadwal-shift.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/06-jadwal-shift.webp" alt="Pengaturan pola dan jadwal shift kerja" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Jadwal &amp; pola shift</b>Penetapan pola shift (ShiftPattern) dan penjadwalan pegawai per periode.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/07-dinas.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/07-dinas.webp" alt="Pengelolaan klaim perjalanan dinas" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Perjalanan dinas</b>Pencatatan dan verifikasi surat tugas perjalanan dinas agar status kehadiran sinkron.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/08-kantor-wilayah.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/08-kantor-wilayah.webp" alt="Konfigurasi wilayah dan titik koordinat radius kantor" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Kantor &amp; wilayah</b>Pengaturan region, koordinat GPS kantor (Site), dan radius toleransi absensi.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>PWA karyawan (Ponsel)</h3>
+          <span class="badge">6 layar</span>
+          <p>Antarmuka mobile-first yang bisa dipasang di layar utama ponsel pegawai untuk absensi cepat dan memantau riwayat pribadi.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <a href="../assets/shots/absensi/10-karyawan-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/10-karyawan-dashboard.webp" alt="Beranda PWA karyawan menampilkan status absen hari ini" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Beranda karyawan</b>Ringkasan jam kerja hari ini, pengumuman, dan tombol cepat masuk/pulang.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/11-karyawan-absensi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/11-karyawan-absensi.webp" alt="Halaman absensi GPS dan kamera selfie karyawan" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Absensi GPS &amp; selfie</b>Validasi jarak ke titik kantor secara langsung sebelum merekam kehadiran.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/12-karyawan-cuti.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/12-karyawan-cuti.webp" alt="Formulir pengajuan cuti dari ponsel karyawan" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Pengajuan cuti</b>Pengajuan cuti dan pemantauan status persetujuan langsung dari ponsel.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/13-karyawan-rekap.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/13-karyawan-rekap.webp" alt="Rekap kehadiran bulanan karyawan" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Rekap kehadiran</b>Ringkasan hadir, terlambat, izin, dan lembur per bulan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/14-karyawan-jadwal.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/14-karyawan-jadwal.webp" alt="Tampilan jadwal shift pribadi karyawan" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Jadwal kerja</b>Daftar jadwal shift mendatang beserta hari libur resmi.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/absensi/15-karyawan-dinas.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/absensi/15-karyawan-dinas.webp" alt="Pengajuan dan status perjalanan dinas karyawan" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Klaim dinas</b>Pelaporan tugas luar/perjalanan dinas beserta bukti pendukung.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Aturan kehadiran &amp; keandalan penyimpanan</h2>
+      <p class="sub">Kasus tepi di lapangan — seperti anomali jarak GPS, keterlambatan dengan toleransi, hingga perilaku endpoint S3 — ditangani eksplisit di kode.</p>
+      <table class="spec-table">
+        <caption>Mekanisme kunci pada backend BBWS</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Validasi jarak &amp; anomali</th>
+            <td>Koordinat absen dibandingkan dengan titik <code>Site</code>. Absensi di luar radius tetap dapat ditandai (flagged) untuk ditinjau admin agar anomali jarak terlacak jelas.</td>
+          </tr>
+          <tr>
+            <th scope="row">Jenis klaim lengkap</th>
+            <td>Mendukung <code>Leave</code> (cuti), <code>OvertimeClaim</code> (lembur), <code>DinasClaim</code> (perjalanan dinas), <code>EarlyLeaveRequest</code> (izin pulang awal), dan <code>ToleranceClaim</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Penyimpanan S3</th>
+            <td>Semua unggahan memakai S3-compatible storage (Neva Objects) dengan pola baca <code>readStream()</code>/<code>get()</code> tanpa bergantung pada <code>HEAD</code> request yang sesekali mengembalikan 403.</td>
+          </tr>
+          <tr>
+            <th scope="row">Audit &amp; pengumuman</th>
+            <td>Setiap aksi administratif tercatat di <code>AuditLog</code>, dilengkapi fitur pengumuman dengan pelacakan status baca per pegawai (<code>AnnouncementRead</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Kondisi kode saat studi kasus ditulis</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 13.17, PHP 8.4, Inertia v3, React 19, Vite 8, Tailwind CSS v4, PWA, MySQL 8.4, DomPDF v3, S3 Object Storage.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ukuran</th>
+            <td>26 tabel database, 44 berkas migrasi, 17 model Eloquent, 37 controller, ~116 deklarasi rute web.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pengujian</th>
+            <td>28 berkas pengujian hermetis (<code>php artisan test</code>) plus pengujian integrasi S3 opsional (<code>S3_INTEGRATION=1</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Absensi berbasis GPS di lapangan punya banyak kasus anomali — mulai dari akurasi GPS ponsel murah yang meleset ratusan meter sampai pegawai yang lupa check-out. Menandai anomali untuk diverifikasi jauh lebih realistis daripada memblokir keras tanpa jalan keluar.</p>
+          <p>Pengalaman menghadapi respons 403 acak pada permintaan <code>HEAD</code> di S3 pihak ketiga mengajarkan pentingnya menulis tes integrasi khusus storage dan menghindari asumsi bahwa semua provider S3 berperilaku identik dengan AWS.</p>
+        </div>
+        <div>
+          <p>Membangun sisi karyawan sebagai PWA di dalam codebase Inertia yang sama menghemat waktu perawatan drastis dibanding memelihara aplikasi mobile terpisah, sementara tetap terasa seperti aplikasi ponsel.</p>
+          <p>Suite 28 berkas pengujian otomatis menjadi penyelamat saat menambah aturan shift, toleransi, dan hari libur tanpa merusak perhitungan rekap yang sudah berjalan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="pdip.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">SIM-OKK PDI Perjuangan Sulsel</span>
+    </a>
+    <a class="to-right" href="siladesa.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">SILADESA — Persuratan Desa Kampala</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

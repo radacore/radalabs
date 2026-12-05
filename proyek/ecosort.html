@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoSort · Aplikasi Android setor sampah lewat foto &amp; visi komputer · Rada Labs</title>
+<meta name="description" content="Studi kasus EcoSort: aplikasi Android Flutter setor sampah lewat foto dengan estimasi volume/berat berbasis visi komputer OpenCV, sistem poin dan streak harian, panduan pemilahan, serta panel admin Laravel Filament.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/ecosort.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EcoSort · Setor sampah lewat foto dengan estimasi visi komputer">
+<meta property="og:description" content="Aplikasi Android Flutter untuk pemilahan sampah harian, estimasi berat berbasis kamera OpenCV, sistem poin &amp; streak, serta admin Laravel Filament.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/ecosort/01-scan.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "EcoSort",
+  "description": "Aplikasi Android Flutter setor sampah lewat foto dengan estimasi berat berbasis visi komputer OpenCV, poin harian, dan panel admin Laravel Filament.",
+  "author": {"@type": "Person", "name": "Rahmat Dani S."},
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#mobile">Aplikasi Android</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">EcoSort</span>
+      </nav>
+      <h1 class="pd-title">EcoSort</h1>
+      <p class="lead">Aplikasi Android pemilahan dan setor sampah berbasis foto. Pengguna memotret sampah terpilah, layanan visi komputer memperkirakan volume dan beratnya, lalu poin dan streak harian otomatis masuk ke akun yang terhubung dengan panel admin Laravel Filament.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Android</b> Flutter · REST API</span>
+        <span><b>Vision</b> OpenCV Estimasi Berat</span>
+        <span><b>Backend</b> Laravel · Filament · MySQL</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 3 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Program pemilahan sampah rumah tangga sering terhenti di pekan kedua karena pencatatan manual terasa merepotkan dan warga tidak langsung melihat dampak dari kebiasaan memilah sampah setiap hari.</p>
+        <p>EcoSort menyederhanakan alur setor sampah menjadi tiga langkah di ponsel: pilih kategori sampah (organik atau anorganik), potret atau unggah foto dari galeri, lalu biarkan layanan visi komputer berbasis OpenCV mengestimasi volume dan perkiraan berat sebelum setoran tercatat ke akun pengguna.</p>
+        <p>Untuk menjaga konsistensi kebiasaan, aplikasi dilengkapi panduan pemilahan praktis, berita edukasi lingkungan, papan skor antar pengguna dan kecamatan, serta sistem poin dan streak harian yang dikelola melalui panel admin Laravel Filament.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Pencatatan setoran sampah rumah tangga secara manual lambat diverifikasi dan kurang memberi umpan balik cepat agar warga konsisten memilah sampah organik maupun anorganik.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Alur setor sampah berbasis kamera dengan estimasi berat otomatis, panduan pemilahan instan, papan skor wilayah kecamatan, dan panel monitoring terpusat di Laravel Filament.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Tiga layar utama dari aplikasi Android EcoSort: pemindaian setor sampah via kamera/galeri, panduan pemilahan organik &amp; anorganik, serta halaman autentikasi pengguna. Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Alur pengguna EcoSort</h3>
+          <span class="badge">3 LAYAR</span>
+          <p>Navigasi 5 tab bawah (Beranda, Skor, Scan, Panduan, Profil) memisahkan alur edukasi, kompetisi poin, dan aksi setor foto.</p>
+        </div>
+        <div class="shots is-phone">
+          <figure class="shot">
+            <a href="../assets/shots/ecosort/01-scan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/ecosort/01-scan.webp" alt="Layar Scan Setor Sampah EcoSort" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Scan Setor Sampah</b>Unggah foto dari galeri atau kamera, pilih jenis sampah, proses estimasi, lalu kirim setoran untuk poin.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/ecosort/02-panduan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/ecosort/02-panduan.webp" alt="Panduan Pemilahan Sampah EcoSort" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Panduan Pemilahan</b>Daftar contoh item serta tips persiapan sampah organik dan anorganik sebelum disetorkan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/ecosort/04-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/ecosort/04-login.webp" alt="Halaman Login EcoSort" width="473" height="1024" loading="lazy"></a>
+            <figcaption><b>Autentikasi Akun</b>Halaman masuk dan pendaftaran akun warga yang terhubung dengan Laravel Sanctum.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap">
+      <h2 class="pd-h2">Arsitektur &amp; tumpukan teknologi</h2>
+      <table class="spec-table">
+        <caption class="sr-only">Spesifikasi teknis EcoSort</caption>
+        <tbody>
+          <tr><th>Mobile App</th><td>Flutter (Android) · Kamera &amp; galeri unggah foto · Navigasi 5 tab (Beranda, Skor, Scan, Panduan, Profil)</td></tr>
+          <tr><th>Layanan Visi Komputer</th><td>Python + OpenCV untuk segmentasi objek sampah dari foto dan estimasi volume/berat setoran</td></tr>
+          <tr><th>Backend &amp; Admin</th><td>Laravel + Filament Admin Panel · Autentikasi token API via Laravel Sanctum</td></tr>
+          <tr><th>Entitas Basis Data</th><td>MySQL: <code>penggunas</code>, <code>catatan_sampahs</code>, <code>jenis_sampahs</code>, <code>kecamatans</code>, <code>panduans</code>, <code>news</code>, <code>avatar_profil</code></td></tr>
+          <tr><th>Gamifikasi</th><td>Perhitungan poin otomatis per setoran terverifikasi, streak pemilahan harian, dan peringkat skor wilayah</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Memisahkan layanan inferensi gambar (Python/OpenCV) dari API bisnis utama (Laravel) menjaga aplikasi tetap responsif. Aplikasi Flutter cukup mengirim foto ke satu endpoint terpadu, lalu backend mengatur antrean estimasi dan pencatatan poin secara konsisten.</p>
+          <p>Menyertakan panduan pemilahan langsung di dalam navigasi utama membantu mengurangi foto setoran yang masih tercampur antara organik dan anorganik.</p>
+        </div>
+        <div>
+          <p>Pemodelan wilayah berbasis tabel <code>kecamatans</code> memudahkan pengelola melihat tingkat partisipasi per area sekaligus menyiapkan papan skor komunitas yang relevan.</p>
+          <p>Tahap pengembangan berikutnya yang bernilai tinggi: validasi silang foto dengan timbangan digital di bank sampah mitra untuk mengkalibrasi akurasi model estimasi berat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Aplikasi Android lain">
+    <a href="ingatobat.html">
+      <span class="dir">Aplikasi sebelumnya</span>
+      <span class="name">IngatObat</span>
+    </a>
+    <a class="to-right" href="../index.html#mobile">
+      <span class="dir">Kembali ke</span>
+      <span class="name">Semua aplikasi Android</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

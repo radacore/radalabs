@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIM-OKK PDI Perjuangan Sulsel · Sistem informasi manajemen organisasi dan keanggotaan · Rada Labs</title>
+<meta name="description" content="Studi kasus SIM-OKK PDI Perjuangan Sulawesi Selatan: portal publik dan sistem manajemen keanggotaan, struktur DPD–Ranting, caleg DPRD, kaderisasi, dan hasil pemilihan.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/pdip.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SIM-OKK PDI Perjuangan Sulsel · Sistem informasi manajemen organisasi dan keanggotaan">
+<meta property="og:description" content="Sistem manajemen organisasi tingkat provinsi dengan 55 tabel, 40 model, struktur 4 jenjang wilayah, dan portal publik.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/pdi/01-beranda.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SIM-OKK PDI Perjuangan Sulsel",
+  "description": "Studi kasus SIM-OKK PDI Perjuangan Sulawesi Selatan: portal publik dan sistem manajemen keanggotaan, struktur DPD–Ranting, caleg DPRD, kaderisasi, dan hasil pemilihan.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">SIM-OKK PDI Perjuangan Sulsel</span>
+      </nav>
+      <h1 class="pd-title">SIM-OKK PDI Perjuangan Sulsel</h1>
+      <p class="lead">Sistem informasi manajemen organisasi, kaderisasi, dan keanggotaan DPD PDI Perjuangan Provinsi Sulawesi Selatan. Menggabungkan portal publik organisasi dengan panel internal pengelolaan struktur 4 jenjang wilayah, anggota dewan, kegiatan, dan rekap hasil pemilihan.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Platform</span>
+        <span><b>55 tabel</b> 40 model · 37 controller</span>
+        <span><b>Laravel 12</b> Inertia v2 · React 18 · TypeScript</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 11 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Organisasi partai tingkat provinsi mengelola struktur yang sangat berlapis: mulai dari DPD di tingkat provinsi, DPC di 24 kabupaten/kota, PAC di tingkat kecamatan, hingga Ranting di tingkat kelurahan/desa — ditambah badan, sayap partai, anggota dewan, serta program kaderisasi.</p>
+        <p>SIM-OKK dibangun untuk menggantikan pencatatan terpisah per bidang menjadi satu basis data terstruktur. Di sisi depan, masyarakat dan kader dapat melihat profil, struktur kepengurusan, agenda kegiatan, dan galeri dokumentasi secara terbuka.</p>
+        <p>Di sisi internal, pengurus terautentikasi dapat mengelola pendaftaran anggota dengan validasi NIK duplikat, penugasan pengurus dengan pelacakan masa jabatan, rekap perolehan suara per dapil, serta laporan struktural berjenjang dalam format PDF.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Data kepengurusan lintas jenjang (DPD, DPC, PAC, Ranting), riwayat kaderisasi, daftar anggota dewan, dan hasil pemilu tersebar di banyak spreadsheet sehingga menyulitkan konsolidasi dan pelaporan struktural.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Satu sistem produksi yang menampung 40 model domain organisasi, dilengkapi bagan struktur interaktif, manajemen kegiatan &amp; galeri, rekap suara per dapil, serta 26 berkas pengujian otomatis.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sebelas layar dari portal publik dan panel internal SIM-OKK PDI Perjuangan Sulawesi Selatan. Klik gambar untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Portal publik</h3>
+          <span class="badge">3 layar</span>
+          <p>Halaman terbuka untuk publik dan kader tanpa login: profil organisasi, struktur kepengurusan, dan berita kegiatan.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/pdi/01-beranda.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/01-beranda.webp" alt="Beranda portal publik PDI Perjuangan Sulawesi Selatan" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Beranda publik</b>Tampilan utama portal DPD PDI Perjuangan Sulawesi Selatan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/02-struktur.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/02-struktur.webp" alt="Halaman struktur organisasi DPD PDI Perjuangan Sulsel" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Struktur organisasi</b>Penyajian susunan pengurus lintas jenjang dan badan/sayap partai.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/03-kegiatan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/03-kegiatan.webp" alt="Halaman daftar kegiatan organisasi" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Agenda &amp; kegiatan</b>Publikasi kegiatan partai berdasarkan kategori dan wilayah.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Panel internal &amp; manajemen organisasi</h3>
+          <span class="badge">8 layar</span>
+          <p>Akses terautentikasi berbasis peran Spatie Permission untuk pengelolaan pengurus, anggota dewan, kaderisasi, hasil pemilihan, dan pelaporan.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/pdi/05-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/05-login.webp" alt="Halaman login panel internal SIM-OKK" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Login internal</b>Gerbang masuk pengelola data tingkat provinsi dan kabupaten/kota.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/06-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/06-dashboard.webp" alt="Dashboard internal SIM-OKK menampilkan statistik organisasi" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard internal</b>Ringkasan jumlah pengurus, anggota dewan, kegiatan, dan progres kelengkapan struktural.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/07-anggota-dewan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/07-anggota-dewan.webp" alt="Manajemen data anggota dewan DPRD Provinsi dan Kabupaten/Kota" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Anggota dewan &amp; caleg</b>Data anggota dewan, riwayat alat kelengkapan, dan rekap dapil.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/08-organisasi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/08-organisasi.webp" alt="Pengelolaan struktur organisasi DPD, DPC, PAC, dan Ranting" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Manajemen organisasi</b>Pengelolaan jabatan, periode kepengurusan, badan, dan sayap partai.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/09-kegiatan-admin.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/09-kegiatan-admin.webp" alt="Halaman pengelolaan kegiatan dan media di panel admin" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Kelola kegiatan</b>CRUD kegiatan organisasi beserta unggah media dokumentasi.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/10-users.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/10-users.webp" alt="Halaman manajemen pengguna dan hak akses peran" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Manajemen pengguna</b>Pengaturan akun operator dan cakupan peran menggunakan Spatie Permission.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/11-hasil-pemilihan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/11-hasil-pemilihan.webp" alt="Halaman rekap hasil pemilihan per daerah pemilihan" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Hasil pemilihan</b>Rekapitulasi suara dan detail hasil pemilihan per dapil.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/pdi/12-laporan.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/pdi/12-laporan.webp" alt="Halaman laporan struktural dan ekspor PDF" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Laporan struktural</b>Penyusunan laporan kelengkapan kepengurusan hingga kecamatan/desa dengan ekspor DomPDF.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Cakupan modul organisasi</h2>
+      <p class="sub">Basis data dirancang mengikuti hirarki wilayah administrasi dan organ internal partai.</p>
+      <table class="spec-table">
+        <caption>Modul utama dalam SIM-OKK</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Struktur &amp; wilayah</th>
+            <td>Pemodelan hierarki wilayah (<code>Wilayah</code>, <code>Dapil</code>, <code>Kantor</code>) yang terhubung ke <code>StrukturOrganisasi</code>, <code>StrukturBadan</code>, dan <code>StrukturSayap</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kader &amp; riwayat</th>
+            <td>Pencatatan <code>Anggota</code>, <code>AnggotaKeluarga</code>, <code>RiwayatPendidikan</code>, <code>RiwayatStruktural</code>, <code>RiwayatJabatanPublik</code>, dan <code>PartisipasiKaderisasi</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pemilu &amp; legislatif</th>
+            <td>Pengelolaan <code>CalegDprd</code>, <code>AnggotaDewan</code>, <code>RiwayatAlatKelengkapan</code>, serta <code>HasilPemilihan</code> dan <code>DetailHasilPemilihan</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Publikasi &amp; laporan</th>
+            <td>Konten publik (<code>Kegiatan</code>, <code>GaleriFoto</code>, <code>GaleriVideo</code>) dan rekap <code>LaporanStruktural</code> hingga level kecamatan dan desa.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Ringkasan teknis arsitektur aplikasi</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Laravel 12, Inertia.js v2, React 18, TypeScript 5, Tailwind CSS v3, Vite 7, MySQL/MariaDB, Spatie Laravel Permission v6, DomPDF v3.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ukuran</th>
+            <td>55 tabel database, 75 berkas migrasi, 40 model Eloquent, 37 controller, ~125 deklarasi rute web.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pengujian</th>
+            <td>26 berkas feature & unit test mencakup autentikasi, manajemen struktur, anggota, dan otorisasi peran.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Dengan 40 model yang saling bertautan, memisahkan <em>query scope</em> berdasarkan cakupan wilayah dan peran sejak awal sangat penting agar operator kabupaten/kota hanya mengelola wilayahnya tanpa kebocoran data lintas DPC.</p>
+          <p>Inertia v2 + TypeScript membantu menjaga bentuk payload antara 37 controller Laravel dan halaman React tetap konsisten saat skema terus bertambah hingga 75 migrasi.</p>
+        </div>
+        <div>
+          <p>Menyatukan portal publik dan CMS internal dalam satu aplikasi Laravel mengurangi duplikasi aset dan membuat perubahan data pengurus atau kegiatan langsung tercermin di halaman depan.</p>
+          <p>Laporan struktural berjenjang menjadi fitur yang paling sering dipakai pengurus karena langsung menjawab kebutuhan rekap ke tingkat pusat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="risalah-dprd.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">RisalahSync DPRD Sulsel</span>
+    </a>
+    <a class="to-right" href="absensi-bbws.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">Absensi &amp; HR BBWS Pompengan Jeneberang</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>

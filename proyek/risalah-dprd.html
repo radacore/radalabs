@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RisalahSync DPRD Sulsel · Digitalisasi distribusi risalah rapat berjenjang · Rada Labs</title>
+<meta name="description" content="Studi kasus RisalahSync DPRD Provinsi Sulawesi Selatan: sistem verifikasi berjenjang dan distribusi risalah rapat berbasis Laravel Go, Inertia v3, React 19, dan PostgreSQL.">
+<meta name="author" content="Rahmat Dani S.">
+<link rel="canonical" href="https://radalabs.ai.id/proyek/risalah-dprd.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RisalahSync DPRD Sulsel · Digitalisasi distribusi risalah rapat berjenjang">
+<meta property="og:description" content="Alur verifikasi 6 peran dan 7 status dokumen risalah rapat dari Notulis sampai Pimpinan dan Anggota DPRD, dibangun dengan binary tunggal Go.">
+<meta property="og:image" content="https://radalabs.ai.id/assets/shots/risalah-dprd/02-dashboard-admin.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preload" href="../assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "RisalahSync DPRD Sulsel",
+  "description": "Studi kasus RisalahSync DPRD Provinsi Sulawesi Selatan: sistem verifikasi berjenjang dan distribusi risalah rapat berbasis Laravel Go, Inertia v3, React 19, dan PostgreSQL.",
+  "author": {
+    "@type": "Person",
+    "name": "Rahmat Dani S."
+  },
+  "dateCreated": "2026",
+  "inLanguage": "id"
+}
+</script>
+</head>
+<body id="atas">
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="Rada Labs, kembali ke beranda">
+      <span class="brand-stack"><span>RADA</span><span>LABS</span></span>
+      <span class="brand-smile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="9" cy="10" r="1" fill="#111"/>
+          <circle cx="15" cy="10" r="1" fill="#111"/>
+          <path d="M8 14.5c1.2 1.8 6.8 1.8 8 0"/>
+        </svg>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#tentang">Tentang</a>
+      <a href="../index.html#layanan">Layanan</a>
+      <a href="../index.html#karya">Karya</a>
+      <a href="../index.html#mobile">Mobile</a>
+      <a href="../index.html#proses">Proses</a>
+      <a href="../index.html#kontak">Kontak</a>
+    </nav>
+    <a class="head-cta" href="../index.html#kontak">Mulai proyek</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pd-hero">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Jejak navigasi">
+        <a href="../index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">RisalahSync DPRD Sulsel</span>
+      </nav>
+      <h1 class="pd-title">RisalahSync DPRD Sulsel</h1>
+      <p class="lead">Sistem digitalisasi verifikasi dan distribusi risalah rapat untuk Sekretariat DPRD Provinsi Sulawesi Selatan. Enam peran, tujuh status pelacakan, penyimpanan PDF privat dengan validasi magic-byte, dan notifikasi internal tanpa ketergantungan layanan pihak ketiga.</p>
+      <div class="pd-facts mono">
+        <span><b>2026</b> Tahun</span>
+        <span><b>Web</b> Platform</span>
+        <span><b>6 peran</b> Admin · Notulis · 2 Kabag · Sekwan · Penerima</span>
+        <span><b>Native Go</b> Inertia v3 · React 19 · PostgreSQL</span>
+      </div>
+      <div class="pd-actions">
+        <a class="btn btn-accent" href="#tangkapan">Lihat 9 tangkapan layar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-band">
+    <div class="wrap pd-split">
+      <div>
+        <p>Risalah rapat paripurna maupun rapat komisi di DPRD harus melalui pemeriksaan berjenjang sebelum sampai ke Pimpinan dan Anggota Dewan. Ketika prosesnya masih memakai berkas cetak atau pengiriman berkas lewat grup pesan, sulit melacak dokumen sedang tertahan di meja siapa, catatan revisi sering tercecer, dan tidak ada bukti pasti apakah anggota dewan sudah menerima dan membaca risalah final.</p>
+        <p>RisalahSync memetakan struktur birokrasi persidangan secara eksplisit ke dalam state machine 7 status: <strong>Draft Dikirim</strong>, <strong>Review Fasilitasi</strong>, <strong>Review Persidangan</strong>, <strong>Revisi</strong>, <strong>Menunggu Persetujuan Sekwan</strong>, <strong>Terkirim</strong>, dan <strong>Dibaca</strong>.</p>
+        <p>Seluruh sistem dikompilasi menjadi satu binary Go native (<code>go.laravel.com</code>) yang melayani frontend React 19 via Inertia v3, sehingga ringan dijalankan langsung di VPS Linux tanpa Docker maupun runtime PHP.</p>
+      </div>
+      <aside class="problem-box">
+        <h2>Masalah yang diselesaikan</h2>
+        <p>Distribusi risalah rapat secara manual menyulitkan pelacakan status verifikasi antar bagian, rentan salah versi saat revisi, dan tidak memiliki catatan baca dari Pimpinan maupun Anggota DPRD.</p>
+        <div class="outcome">
+          <b>Hasilnya</b>
+          Setiap unggahan draf, catatan pengembalian revisi, persetujuan Sekwan, hingga stempel waktu baca tiap penerima tercatat dalam satu riwayat tracking terpadu dengan berkas PDF tersimpan di direktori privat.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pd-section" id="tangkapan">
+    <div class="wrap">
+      <h2>Tangkapan layar</h2>
+      <p class="sub">Sembilan layar yang diambil langsung dari aplikasi berjalan lokal dengan data simulasi 6 risalah rapat dan 8 akun lintas 6 peran. Klik untuk ukuran penuh.</p>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Masuk &amp; pusat kendali admin</h3>
+          <span class="badge">5 layar</span>
+          <p>Satu halaman login untuk seluruh peran, diikuti dashboard ringkasan status dokumen, daftar risalah, manajemen pengguna 6 peran, dan pusat notifikasi.</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/01-login.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/01-login.webp" alt="Halaman masuk RisalahSync DPRD Sulsel" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Halaman masuk</b>Autentikasi berbasis username dan kata sandi dengan proteksi redirect otomatis sesuai sesi.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/02-dashboard-admin.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/02-dashboard-admin.webp" alt="Dashboard Administrator RisalahSync dengan ringkasan 6 risalah dan distribusi 7 status" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard administrator</b>Ringkasan total risalah, distribusi 7 status dokumen, akun aktif, dan risalah terbaru.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/03-daftar-risalah.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/03-daftar-risalah.webp" alt="Daftar seluruh risalah rapat beserta status dan pengunggah" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Daftar risalah rapat</b>Pencarian dan penyaringan risalah rapat beserta badge status verifikasi terkini.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/04-manajemen-pengguna.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/04-manajemen-pengguna.webp" alt="Halaman manajemen pengguna dan peran RBAC" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Manajemen pengguna</b>CRUD akun untuk 6 peran dengan proteksi agar admin terakhir tidak dapat dihapus.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/05-notifikasi.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/05-notifikasi.webp" alt="Halaman notifikasi internal RisalahSync" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Notifikasi internal</b>Notifikasi otomatis tiap perpindahan status tanpa layanan WhatsApp/SMS pihak ketiga.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="role">
+        <div class="role-head">
+          <h3>Detail tracking &amp; alur tiap peran</h3>
+          <span class="badge">4 layar</span>
+          <p>Tampilan khusus untuk pelacakan detail risalah, unggah draf Notulis, persetujuan akhir Sekwan, serta portal baca Penerima (Pimpinan &amp; Anggota DPRD).</p>
+        </div>
+        <div class="shots is-wide">
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/06-detail-risalah.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/06-detail-risalah.webp" alt="Halaman detail risalah menampilkan stepper 6 tahap, pratinjau PDF privat, dan riwayat tracking" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Detail &amp; riwayat tracking</b>Stepper progres verifikasi, pratinjau PDF dari penyimpanan privat, dan log kronologis revisi.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/07-notulis-unggah.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/07-notulis-unggah.webp" alt="Formulir unggah draf risalah PDF oleh Notulis" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Unggah draf (Notulis)</b>Formulir unggah PDF dengan validasi magic-byte %PDF- dan batas ukuran 10 MB.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/08-sekwan-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/08-sekwan-dashboard.webp" alt="Dashboard Sekretaris Dewan untuk persetujuan dan rilis distribusi" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard Sekwan</b>Antrean dokumen menunggu persetujuan akhir, pemilihan target penerima, dan rilis PDF bertanda tangan.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../assets/shots/risalah-dprd/09-penerima-dashboard.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/shots/risalah-dprd/09-penerima-dashboard.webp" alt="Dashboard Penerima Pimpinan DPRD menampilkan risalah yang telah didistribusikan" width="1024" height="640" loading="lazy"></a>
+            <figcaption><b>Dashboard Penerima</b>Tampilan Pimpinan/Anggota DPRD; membuka atau mengunduh PDF otomatis mencatat status dan waktu baca.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Alur verifikasi &amp; kendali akses</h2>
+      <p class="sub">Setiap perpindahan status hanya boleh dilakukan oleh peran yang berwenang dan divalidasi langsung di handler server.</p>
+      <table class="spec-table">
+        <caption>Urutan kerja 6 peran dari draf sampai dibaca</caption>
+        <tbody>
+          <tr>
+            <th scope="row">1. Notulis</th>
+            <td>Mengunggah draf PDF risalah rapat baru atau mengunggah ulang perbaikan ketika dokumen dikembalikan berstatus <em>Revisi</em>.</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Kabag Fasilitasi</th>
+            <td>Melakukan verifikasi tahap pertama: meneruskan ke <em>Review Persidangan</em> atau mengembalikan ke Notulis dengan catatan revisi wajib.</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Kabag Persidangan</th>
+            <td>Melakukan verifikasi substansi persidangan: meneruskan ke <em>Menunggu Persetujuan Sekwan</em> atau mengembalikan untuk revisi.</td>
+          </tr>
+          <tr>
+            <th scope="row">4. Sekretaris Dewan</th>
+            <td>Memilih daftar target penerima (Pimpinan & Anggota DPRD), opsional mengganti berkas dengan PDF final bertanda tangan, lalu merilis status <em>Terkirim</em>.</td>
+          </tr>
+          <tr>
+            <th scope="row">5. Penerima (DPRD)</th>
+            <td>Menerima notifikasi internal, melihat pratinjau atau mengunduh PDF lewat rute terproteksi, dan secara otomatis menandai <code>is_dibaca</code> serta <code>tgl_dibaca</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">6. Keamanan berkas</th>
+            <td>Berkas tidak ditaruh di folder <code>public/</code>; disimpan di <code>storage/app/private/risalah</code>, divalidasi magic-byte <code>%PDF-</code>, dan disajikan lewat handler <code>risalahfiles</code> setelah cek hak akses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="pd-section">
+    <div class="wrap">
+      <h2>Catatan teknis</h2>
+      <table class="spec-table">
+        <caption>Arsitektur dan tumpukan teknologi</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Stack</th>
+            <td>Go 1.27 (<code>go.laravel.com v0.2.0</code>), Inertia v3, React 19, TypeScript 5.9, Tailwind CSS v4, Vite Plus, PostgreSQL (<code>pgx/v5</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">Struktur kode</th>
+            <td>3 paket model utama (<code>user</code>, <code>role</code>, <code>risalah</code>), 9 grup handler HTTP, 21 rute web terautentikasi, dan suite feature test Go.</td>
+          </tr>
+          <tr>
+            <th scope="row">Deployment</th>
+            <td>Kompilasi silang (<code>CGO_ENABLED=0</code>) menjadi satu static binary Linux amd64 + aset ter-build, siap jalan langsung di balik systemd & Nginx tanpa Docker.</td>
+          </tr>
+          <tr>
+            <th scope="row">Notifikasi</th>
+            <td>Sistem notifikasi internal berbasis database dengan badge unread di header dan aksi tandai satu atau semua sebagai terbaca.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pd-band is-last">
+    <div class="wrap">
+      <h2 class="pd-h2">Yang saya pelajari</h2>
+      <div class="pd-split">
+        <div>
+          <p>Menggunakan Laravel Go memberi ergonomi routing, migrasi, dan Inertia yang familier seperti ekosistem Laravel PHP, tetapi dengan hasil akhir berupa satu binary statis yang sangat hemat memori di VPS kecil.</p>
+          <p>Memisahkan handler berdasarkan aksi domain (<code>risalahrevisions</code>, <code>risalahverifications</code>, <code>risalahreleases</code>, <code>risalahfiles</code>) membuat aturan transisi status jauh lebih mudah dibaca dan diuji dibanding menumpuk semuanya di satu controller besar.</p>
+        </div>
+        <div>
+          <p>Menyajikan PDF dari penyimpanan privat melalui endpoint khusus memungkinkan pencatatan <em>read receipt</em> yang akurat begitu penerima membuka pratinjau maupun mengunduh berkas.</p>
+          <p>Langkah berikutnya yang potensial adalah tanda tangan elektronik tersertifikasi (BSrE) dan penomoran risalah otomatis per jenis rapat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next-prev" aria-label="Proyek lain">
+    <a href="sadar-diri.html">
+      <span class="dir">Proyek sebelumnya</span>
+      <span class="name">SADAR DIRI</span>
+    </a>
+    <a class="to-right" href="pdip.html">
+      <span class="dir">Proyek berikutnya</span>
+      <span class="name">SIM-OKK PDI Perjuangan Sulsel</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Rahmat Dani S. <span class="foot-mark">·</span> Rada Labs</span>
+    <span>Makassar, Sulawesi Selatan</span>
+    <span>HTML, CSS, JavaScript murni <span class="foot-mark">·</span> tanpa build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Tutup" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "Menu";
+    }
+  });
+})();
+</script>
+</body>
+</html>
