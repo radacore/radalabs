@@ -339,8 +339,8 @@ p{margin:0}
   50%{transform:rotate(.6deg) translateY(-4px)}
 }
 @keyframes heroCutoutIn{
-  0%{opacity:0;transform:translateY(30px) scale(.94)}
-  100%{opacity:1;transform:translateY(0) scale(1)}
+  0%{transform:translateY(28px) scale(.95)}
+  100%{transform:translateY(0) scale(1)}
 }
 @keyframes heroCutoutIdle{
   0%,100%{transform:translateY(0) rotate(0deg)}
