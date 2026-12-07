@@ -206,11 +206,26 @@ p{margin:0}
   color:var(--ink);
   margin-bottom:24px;
 }
+.hero-line{
+  display:block;
+  will-change:transform,opacity;
+  animation:heroLineIn .52s cubic-bezier(.34,1.45,.64,1) both;
+}
+.hero-line.l1{animation-delay:.02s}
+.hero-line.l2{animation-delay:.11s}
+.hero-line.l3{animation-delay:.2s}
 .hero-title .sub-word{
   font-size:.5em;vertical-align:middle;margin-right:8px;
 }
 .hero-title .blue-word{
-  color:var(--blue);display:inline-block;transform:rotate(-1.8deg);
+  color:var(--blue);display:inline-block;
+  transform-origin:center;
+  animation:blueWordBob 4.2s ease-in-out .8s infinite;
+  transition:transform .22s var(--ease),color .22s var(--ease);
+}
+.hero-title .blue-word:hover{
+  animation-play-state:paused;
+  transform:rotate(1.2deg) scale(1.04);
 }
 .hero-actions{
   display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px;
@@ -226,27 +241,38 @@ p{margin:0}
   margin-bottom:-6px;
   transform-origin:bottom center;
   filter:drop-shadow(0 14px 26px rgba(0,56,214,.16));
-  transition:transform .28s var(--ease),filter .28s var(--ease);
+  will-change:transform;
+  animation:
+    heroCutoutIn .62s cubic-bezier(.34,1.32,.64,1) .06s both,
+    heroCutoutIdle 5.2s ease-in-out .7s infinite;
+  transition:filter .28s var(--ease);
 }
 .hero-cutout:hover{
-  transform:translateY(-6px) scale(1.03) rotate(-1deg);
-  filter:drop-shadow(0 20px 32px rgba(0,56,214,.26));
+  animation:none;
+  transform:translateY(-8px) scale(1.04) rotate(-1.5deg);
+  filter:drop-shadow(0 22px 34px rgba(0,56,214,.28));
 }
 
 /* Die-cut vinyl tech logo stickers */
 .doodle{position:absolute;pointer-events:none;z-index:3}
 .d-bubble{
+  --bx:0px;
   top:-4px;left:172px;z-index:8;pointer-events:auto;
   background:var(--ink);color:#fff;
   font-family:var(--font-display);font-size:16.5px;line-height:1.1;
   padding:12px 20px;border-radius:50%;
-  transform:rotate(-3deg);text-align:center;
+  text-align:center;
   box-shadow:0 8px 20px rgba(0,0,0,.16);
-  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+  will-change:transform;
+  animation:
+    bubblePopIn .5s cubic-bezier(.34,1.6,.64,1) .26s both,
+    bubbleBob 3.4s ease-in-out .8s infinite;
+  transition:box-shadow .2s var(--ease);
 }
 .d-bubble:hover{
-  transform:rotate(0deg) translateY(-4px) scale(1.05);
-  box-shadow:0 12px 24px rgba(0,0,0,.22);
+  animation:none;
+  transform:translate(var(--bx),-6px) rotate(1deg) scale(1.08);
+  box-shadow:0 14px 28px rgba(0,56,214,.26);
 }
 .d-bubble::after{
   content:"";position:absolute;left:44%;bottom:-10px;
@@ -256,6 +282,7 @@ p{margin:0}
 .d-bubble span{color:var(--yellow);display:block;font-size:20px}
 
 .tech-sticker{
+  --rot:0deg;--fx:4px;--fy:-9px;--fr:3.5deg;--dur:4.2s;--delay:.1s;
   position:absolute;z-index:4;pointer-events:auto;
   display:inline-flex;align-items:center;gap:7px;
   background:#fff;color:var(--ink);
@@ -264,10 +291,24 @@ p{margin:0}
   font-family:var(--font-mono);font-size:11px;font-weight:700;
   letter-spacing:.03em;line-height:1;
   box-shadow:3.5px 3.5px 0 var(--ink);
-  transition:transform .18s var(--ease);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s var(--ease);
 }
-.tech-sticker:hover{transform:scale(1.07) rotate(0deg) !important}
+.tech-sticker.d-float{
+  will-change:transform;
+  animation:
+    stickerSlap .48s cubic-bezier(.34,1.58,.64,1) var(--delay) both,
+    stickerDrift var(--dur) ease-in-out calc(var(--delay) + .48s) infinite;
+}
+.tech-sticker:hover{
+  animation:none !important;
+  transform:translateY(-5px) scale(1.15) rotate(0deg) !important;
+  box-shadow:6px 6px 0 var(--blue);
+  z-index:12;
+}
 .tech-sticker svg{display:block;flex:none}
+.ts-react svg{animation:spinSlow 11s linear infinite}
+.ts-go svg{animation:goDash 2.6s ease-in-out infinite}
+.ts-esp svg{animation:chipPulse 2.4s ease-in-out infinite}
 .tech-sticker.is-pill{border-radius:var(--r-pill);padding:5px 11px}
 .tech-sticker.is-yellow{background:var(--yellow)}
 .tech-sticker.is-sky{background:var(--sky)}
@@ -276,17 +317,72 @@ p{margin:0}
 .tech-sticker.is-php{background:#777BB4;color:#fff;border-radius:var(--r-pill);padding:6px 13px}
 .tech-sticker.is-go{background:#E0F7FF}
 
-/* Organically scattered across the full hero canvas */
-.ts-vue{top:4px;left:12px;transform:rotate(-8deg);z-index:6}
-.ts-react{top:-8px;left:250px;transform:rotate(6deg);z-index:6}
-.ts-laravel{top:26px;left:456px;transform:rotate(-7deg);z-index:6}
-.ts-php{top:114px;left:518px;transform:rotate(9deg);z-index:6}
-.ts-docker{bottom:16px;left:36px;transform:rotate(-6deg);z-index:6}
-.ts-ts{bottom:30px;left:235px;transform:rotate(8deg);z-index:6}
-.ts-go{bottom:18px;left:420px;transform:rotate(-5deg);z-index:6}
-.ts-flutter{top:118px;right:34px;transform:rotate(7deg);z-index:6}
-.ts-python{top:226px;right:-4px;transform:rotate(-8deg);z-index:6}
-.ts-esp{bottom:28px;right:48px;transform:rotate(6deg);z-index:6}
+/* Organically scattered across the full hero canvas (unique phase & orbit each) */
+.ts-vue{top:4px;left:12px;z-index:6;--rot:-8deg;--fx:5px;--fy:-9px;--fr:4deg;--dur:4.3s;--delay:.08s}
+.ts-react{top:-8px;left:250px;z-index:6;--rot:6deg;--fx:-5px;--fy:-11px;--fr:-3.5deg;--dur:5.1s;--delay:.15s}
+.ts-laravel{top:26px;left:456px;z-index:6;--rot:-7deg;--fx:6px;--fy:-8px;--fr:4.5deg;--dur:3.8s;--delay:.22s}
+.ts-php{top:114px;left:518px;z-index:6;--rot:9deg;--fx:-4px;--fy:-10px;--fr:-4deg;--dur:4.7s;--delay:.28s}
+.ts-docker{bottom:16px;left:36px;z-index:6;--rot:-6deg;--fx:5px;--fy:-8px;--fr:3.2deg;--dur:4.9s;--delay:.18s}
+.ts-ts{bottom:30px;left:235px;z-index:6;--rot:8deg;--fx:-4px;--fy:-10px;--fr:-5deg;--dur:3.6s;--delay:.25s}
+.ts-go{bottom:18px;left:420px;z-index:6;--rot:-5deg;--fx:6px;--fy:-7px;--fr:3.5deg;--dur:4.4s;--delay:.32s}
+.ts-flutter{top:118px;right:34px;z-index:6;--rot:7deg;--fx:-6px;--fy:-10px;--fr:-4deg;--dur:4.1s;--delay:.2s}
+.ts-python{top:226px;right:-4px;z-index:6;--rot:-8deg;--fx:4px;--fy:-9px;--fr:4.5deg;--dur:5.3s;--delay:.3s}
+.ts-esp{bottom:28px;right:48px;z-index:6;--rot:6deg;--fx:-5px;--fy:-8px;--fr:-3.5deg;--dur:3.9s;--delay:.36s}
+
+/* ===== PURE CSS HERO KEYFRAMES (GPU COMPOSITED ONLY) ===== */
+@keyframes heroLineIn{
+  0%{opacity:0;transform:translateY(22px) rotate(-1.5deg) scale(.96)}
+  100%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+}
+@keyframes blueWordBob{
+  0%,100%{transform:rotate(-1.8deg) translateY(0)}
+  50%{transform:rotate(.6deg) translateY(-4px)}
+}
+@keyframes heroCutoutIn{
+  0%{opacity:0;transform:translateY(30px) scale(.94)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes heroCutoutIdle{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  35%{transform:translateY(-5px) rotate(.85deg)}
+  70%{transform:translateY(-2px) rotate(-.75deg)}
+}
+@keyframes bubblePopIn{
+  0%{opacity:0;transform:translate(var(--bx),10px) scale(.5) rotate(-10deg)}
+  100%{opacity:1;transform:translate(var(--bx),0) scale(1) rotate(-3deg)}
+}
+@keyframes bubbleBob{
+  0%,100%{transform:translate(var(--bx),0) rotate(-3deg)}
+  50%{transform:translate(var(--bx),-7px) rotate(.5deg)}
+}
+@keyframes stickerSlap{
+  0%{opacity:0;transform:translateY(-14px) scale(.52) rotate(calc(var(--rot) * 1.8))}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--rot))}
+}
+@keyframes stickerDrift{
+  0%,100%{transform:translate(0,0) rotate(var(--rot))}
+  33%{transform:translate(var(--fx),var(--fy)) rotate(calc(var(--rot) + var(--fr)))}
+  66%{transform:translate(calc(var(--fx) * -.55),calc(var(--fy) * .45)) rotate(calc(var(--rot) - var(--fr) * .65))}
+}
+@keyframes spinSlow{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes goDash{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(2.5px)}
+}
+@keyframes chipPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-line,.hero-title .blue-word,.hero-cutout,.d-bubble,.tech-sticker.d-float,.ts-react svg,.ts-go svg,.ts-esp svg{
+    animation:none !important;
+  }
+  .tech-sticker.d-float{transform:rotate(var(--rot))}
+  .d-bubble{transform:translate(var(--bx),0) rotate(-3deg)}
+}
 
 .hero-tech-strip{
   display:none;flex-wrap:wrap;gap:8px;margin-top:18px;
@@ -302,25 +398,25 @@ p{margin:0}
   .hero-tech-strip{display:none}
   .hero-stage{min-height:auto;justify-content:center;padding:58px 0 0}
   .hero-cutout{width:min(66%,250px);margin-bottom:-5px}
-  .d-bubble{top:0;left:53%;right:auto;transform:translateX(-50%) rotate(-3deg);font-size:14px;padding:9px 15px}
-  .d-bubble:hover{transform:translateX(-50%) translateY(-3px) scale(1.04)}
+  .d-bubble{--bx:-50%;top:0;left:53%;right:auto;font-size:14px;padding:9px 15px}
   .d-bubble span{font-size:17px}
   .tech-sticker.d-float{
     display:inline-flex;font-size:10px;padding:5px 8px;gap:5px;
     border-width:1.8px;box-shadow:2.5px 2.5px 0 var(--ink);
+    --fx:3px;--fy:-6px;--fr:3deg;
   }
   .tech-sticker.d-float svg{width:14px;height:14px}
   .tech-sticker.d-float.is-php svg{width:28px;height:13px}
   .tech-sticker.d-float.is-go svg{width:24px;height:12px}
   .ts-ts,.ts-python{display:none !important}
-  .ts-laravel{top:auto;right:auto;bottom:248px;left:10px;transform:rotate(-9deg)}
-  .ts-react{top:auto;right:auto;bottom:170px;left:2px;transform:rotate(7deg)}
-  .ts-docker{top:auto;right:auto;bottom:94px;left:8px;transform:rotate(-6deg)}
-  .ts-go{top:auto;right:auto;bottom:22px;left:16px;transform:rotate(5deg)}
-  .ts-flutter{top:auto;left:auto;bottom:242px;right:10px;transform:rotate(8deg)}
-  .ts-php{top:auto;left:auto;bottom:164px;right:14px;transform:rotate(-7deg)}
-  .ts-vue{top:auto;left:auto;bottom:92px;right:6px;transform:rotate(6deg)}
-  .ts-esp{top:auto;left:auto;bottom:22px;right:12px;transform:rotate(-5deg)}
+  .ts-laravel{top:auto;right:auto;bottom:248px;left:10px;--rot:-9deg}
+  .ts-react{top:auto;right:auto;bottom:170px;left:2px;--rot:7deg}
+  .ts-docker{top:auto;right:auto;bottom:94px;left:8px;--rot:-6deg}
+  .ts-go{top:auto;right:auto;bottom:22px;left:16px;--rot:5deg}
+  .ts-flutter{top:auto;left:auto;bottom:242px;right:10px;--rot:8deg}
+  .ts-php{top:auto;left:auto;bottom:164px;right:14px;--rot:-7deg}
+  .ts-vue{top:auto;left:auto;bottom:92px;right:6px;--rot:6deg}
+  .ts-esp{top:auto;left:auto;bottom:22px;right:12px;--rot:-5deg}
 }
 
 /* ===== BLUE ABOUT BAND ===== */
@@ -1071,14 +1167,14 @@ footer{
   .tech-sticker.d-float svg{width:12px;height:12px}
   .tech-sticker.d-float.is-php svg{width:24px;height:11px}
   .tech-sticker.d-float.is-go svg{width:22px;height:11px}
-  .ts-laravel{bottom:206px;left:4px;transform:rotate(-9deg)}
-  .ts-react{bottom:144px;left:0;transform:rotate(7deg)}
-  .ts-docker{bottom:80px;left:2px;transform:rotate(-6deg)}
-  .ts-go{bottom:16px;left:8px;transform:rotate(5deg)}
-  .ts-flutter{bottom:202px;right:4px;transform:rotate(8deg)}
-  .ts-php{bottom:138px;right:8px;transform:rotate(-7deg)}
-  .ts-vue{bottom:78px;right:2px;transform:rotate(6deg)}
-  .ts-esp{bottom:16px;right:6px;transform:rotate(-5deg)}
+  .ts-laravel{bottom:206px;left:4px;--rot:-9deg}
+  .ts-react{bottom:144px;left:0;--rot:7deg}
+  .ts-docker{bottom:80px;left:2px;--rot:-6deg}
+  .ts-go{bottom:16px;left:8px;--rot:5deg}
+  .ts-flutter{bottom:202px;right:4px;--rot:8deg}
+  .ts-php{bottom:138px;right:8px;--rot:-7deg}
+  .ts-vue{bottom:78px;right:2px;--rot:6deg}
+  .ts-esp{bottom:16px;right:6px;--rot:-5deg}
 
   /* Compact Blue About Band */
   .about-band{padding:20px 16px;gap:22px;border-radius:18px}
